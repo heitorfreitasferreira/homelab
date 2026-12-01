@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Rascunho semanal de LinkedIn da Carreira, agora no OpenCode do notebook.
+# Roda o agente, guarda a saida e avisa no Telegram pelo avisar.py da racknerd.
+set -euo pipefail
+
+estado="$HOME/.local/state/opencode-carreira"
+mkdir -p "$estado"
+data=$(date +%F)
+saida="$estado/linkedin-$data.md"
+
+prompt='Leia, na racknerd por ssh, estes arquivos: /home/htr/.hermes/linkedin/latest.md, /home/htr/.hermes/linkedin/ESTADO.md, /home/htr/.hermes/linkedin/DRAFTS.md e /home/htr/.hermes/vagas/aplicacoes.md. Se a linha "Gerado em" do latest.md tiver mais de dois dias, o notebook estava desligado: use o ultimo pacote e nao invente atividade nova. Se nao houver atividade nova desde o ultimo rascunho, responda apenas [SILENT]. Caso contrario, escolha um tema concreto das ultimas duas semanas, de preferencia tecnico, de uma vaga que o Heitor esta perseguindo, e escreva um post de LinkedIn em portugues seguindo a skill linkedin-posts. Salve o rascunho na racknerd, por ssh, em /home/htr/.hermes/linkedin/drafts/AAAA-MM-DD-slug.md e acrescente uma linha em DRAFTS.md. Sua resposta final deve ser o texto completo do post, com no maximo 3000 caracteres e pelo menos 10 hashtags, pronto para o Heitor revisar. Nao publique nada e nao cite empresa, cliente, repo, path, IP, dominio privado, recrutador ou status de candidatura.'
+
+cd "$HOME/homelab"
+if ! opencode run --agent carreira "$prompt" > "$saida" 2>&1; then
+  printf 'Carreira: a rotina de LinkedIn falhou hoje. Log em %s\n' "$saida" \
+    | ssh racknerd '/home/htr/.local/bin/python3 ~/.hermes/scripts/avisar.py @/dev/stdin' || true
+  exit 0
+fi
+
+texto=$(sed -e 's/\x1b\[[0-9;]*m//g' "$saida" | sed '/^[[:space:]]*$/d' | tail -n 200)
+if [ -z "$texto" ] || printf '%s' "$texto" | grep -q '^\[SILENT\]$'; then
+  exit 0
+fi
+
+printf '%s' "$texto" | cut -c1-3800 | ssh racknerd '/home/htr/.local/bin/python3 ~/.hermes/scripts/avisar.py @/dev/stdin'

@@ -1,0 +1,7 @@
+[Unit]
+Description=Carreira: rascunho semanal de LinkedIn (OpenCode do notebook)
+
+[Service]
+Type=oneshot
+ExecStart=/home/heitor/.local/bin/opencode-carreira-linkedin
+TimeoutStartSec=1800

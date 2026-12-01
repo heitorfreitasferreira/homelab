@@ -1,0 +1,10 @@
+[Unit]
+Description=Carreira: rascunho semanal de LinkedIn, sexta as 18:40
+
+[Timer]
+OnCalendar=Fri 18:40
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

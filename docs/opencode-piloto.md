@@ -46,6 +46,29 @@ Host racknerd racknerd.tail76c1c6.ts.net
   aberto no Chrome e 30 de 52 campos preenchidos, com o CV anexado e o Submit
   intocado.
 
+## Memoria no Anytype
+
+O OpenCode do notebook fala com a API do Anytype que roda na racknerd, por um
+tunel SSH que sobe com o usuario:
+
+- `~/.config/systemd/user/anytype-tunnel.service`: `ssh -N -L
+  127.0.0.1:31012:127.0.0.1:31012 racknerd`.
+- `~/.config/opencode/mcp/anytype.sh`: wrapper que le a chave em
+  `~/.config/opencode-secrets/anytype.token` e roda `@anyproto/anytype-mcp`.
+- `~/.config/opencode/opencode.jsonc`: servidor `anytype` ao lado do `browse`.
+
+Os dados continuam na racknerd. O notebook so empresta o MCP.
+
+## Rotinas
+
+- `opencode-carreira-linkedin` (script em `scripts/hermes/`), com
+  `opencode-carreira-linkedin.timer` sexta as 18:40. Roda o agente, guarda a
+  saida em `~/.local/state/opencode-carreira/` e avisa no Telegram pelo
+  `avisar.py` da racknerd. Se nao houver atividade nova, responde `[SILENT]` e
+  nao manda nada.
+- O cron equivalente do Hermes (`[bot:carreira] LinkedIn: rascunho semanal`)
+  ficou pausado para nao rodar duas vezes.
+
 ## O que falta
 
 - Memoria no Anytype: o OpenCode do notebook so tem o MCP `browse`. Falta
