@@ -151,3 +151,23 @@ systemctl start restic-backups-r2.timer wal-g-backup.timer 'postgresqlBackup-*.t
 - `microsocks` (pacote `proxy` do playbook) escuta em `100.112.62.47:1080`, so
   na tailnet, e so o racknerd alcanca pelo nftables. E o proxy do navegador dos
   bots do Hermes.
+
+## Jellyfin e a TV da sala
+
+- `jellyfin` na racknerd, imagem oficial pinada, `127.0.0.1:8096` para o host e
+  `100.104.129.86:8098` na tailnet. A `8096` da tailnet e do `tailscale serve`
+  HTTPS, entao nao da para usar a mesma porta.
+- A Mi Box nao esta na tailnet. Quem faz a ponte e o casa: `socat` em
+  `jellyfin-tv.service` escuta `192.168.100.207:8096` e encaminha para
+  `100.104.129.86:8098`. O nftables do casa libera a 8096 so para a LAN.
+- A lista de canais nao e escrita a mao. `jellyfin-playlist.timer` roda a cada 6
+  horas: baixa as fontes M3U, testa cada stream pelo proxy do casa (IP
+  residencial, senao canal geobloqueado aparece como morto), grava so os vivos e
+  guarda a anterior como `.m3u.bak`. O sintonizador aponta para
+  `http://10.89.0.1:8097/brasil.m3u`, servido por `jellyfin-playlist-http`.
+- O healthcheck da imagem do Jellyfin fica desligado: a unidade transiente que o
+  podman cria derrubava o switch do comin.
+- TV: app Jellyfin for Android TV, servidor `http://192.168.100.207:8096`, conta
+  `heitor`. O botao LIVE do controle abre o Live Channels com as fontes do TIF,
+  hoje o Globoplay (19 canais). O Jellyfin nao e fonte de TIF, entao ele tem app
+  proprio.
