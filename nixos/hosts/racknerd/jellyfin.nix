@@ -29,6 +29,8 @@ in
     description = "Atualiza a lista de canais IPTV do Jellyfin";
     after = [ "network-online.target" "podman-jellyfin.service" ];
     wants = [ "network-online.target" ];
+    # O script chama curl; o PATH da unidade e minimo.
+    path = [ pkgs.curl ];
     serviceConfig = {
       Type = "oneshot";
       ExecStart = "${rotina}/bin/jellyfin-playlist";
