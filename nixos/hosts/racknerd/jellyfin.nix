@@ -25,6 +25,20 @@ in
     extraOptions = [ "--network=apps" "--memory=640m" "--no-healthcheck" ];
   };
 
+  # O sintonizador M3U do Jellyfin so aceita URL HTTP, nao caminho de arquivo.
+  # Um servidor estatico minusculo em loopback serve a lista para ele.
+  systemd.services.jellyfin-playlist-http = {
+    description = "Serve a lista de canais para o Jellyfin";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.python3}/bin/python3 -m http.server 8097 --bind 127.0.0.1 --directory ${d}/playlists";
+      Restart = "always";
+      RestartSec = 5;
+      DynamicUser = true;
+    };
+  };
+
   systemd.services.jellyfin-playlist = {
     description = "Atualiza a lista de canais IPTV do Jellyfin";
     after = [ "network-online.target" "podman-jellyfin.service" ];
