@@ -27,6 +27,9 @@ in
 
   # O sintonizador M3U do Jellyfin so aceita URL HTTP, nao caminho de arquivo.
   # Um servidor estatico minusculo em loopback serve a lista para ele.
+  # O firewall so abre portas nomeadas na interface podman-apps.
+  networking.firewall.interfaces.podman-apps.allowedTCPPorts = [ 8097 ];
+
   systemd.services.jellyfin-playlist-http = {
     description = "Serve a lista de canais para o Jellyfin";
     wantedBy = [ "multi-user.target" ];
