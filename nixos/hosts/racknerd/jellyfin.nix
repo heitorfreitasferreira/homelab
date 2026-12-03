@@ -21,6 +21,9 @@ in
     ];
     environment = {
       TZ = "America/Sao_Paulo";
+      # O healthcheck da imagem usa esta variavel; sem ela o curl chama uma URL vazia
+      # e o container fica unhealthy, o que derruba o switch do comin.
+      HEALTHCHECK_URL = "http://localhost:8096/health";
     };
     extraOptions = [ "--network=apps" "--memory=640m" "--health-start-period=180s" ];
   };
