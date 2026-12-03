@@ -32,7 +32,7 @@ in
     wantedBy = [ "multi-user.target" ];
     after = [ "network.target" ];
     serviceConfig = {
-      ExecStart = "${pkgs.python3}/bin/python3 -m http.server 8097 --bind 127.0.0.1 --directory ${d}/playlists";
+      ExecStart = "${pkgs.python3}/bin/python3 -m http.server 8097 --bind 10.89.0.1 --directory ${d}/playlists";
       Restart = "always";
       RestartSec = 5;
       DynamicUser = true;
