@@ -13,7 +13,12 @@ in
 {
   virtualisation.oci-containers.containers.jellyfin = {
     image = "docker.io/jellyfin/jellyfin@sha256:7da5184caa38c553f219f6772476540081f392a68049e2b68c923f6daf877f8e";
-    ports = [ "127.0.0.1:8096:8096" ];
+    # 127.0.0.1 para o proprio host e o tuner. 8098 na tailnet para o casa
+    # encaminhar a TV, que nao esta na tailnet. A 8096 da tailnet e do serve HTTPS.
+    ports = [
+      "127.0.0.1:8096:8096"
+      "100.104.129.86:8098:8096"
+    ];
     volumes = [
       "${d}/config:/config"
       "${d}/cache:/cache"
