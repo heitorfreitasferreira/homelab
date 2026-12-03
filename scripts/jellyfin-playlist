@@ -54,7 +54,8 @@ def canais(texto):
 
 def testa(item):
     extinf, url, nome = item
-    r = curl(["-r", "0-1024", "-w", "\n%{http_code}", url])
+    # -L: muita lista responde 302 para o CDN, sem seguir o canal aparece como morto.
+    r = curl(["-L", "-r", "0-1024", "-w", "\n%{http_code}", url])
     pedacos = r.stdout.rsplit("\n", 1)
     codigo = pedacos[-1].strip() if len(pedacos) > 1 else ""
     corpo = pedacos[0] if len(pedacos) > 1 else ""
