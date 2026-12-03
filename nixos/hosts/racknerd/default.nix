@@ -17,6 +17,7 @@
     ./glance.nix
     ./monitoring.nix
     ./agents.nix
+    ./jellyfin.nix
     ./backup.nix
   ];
 

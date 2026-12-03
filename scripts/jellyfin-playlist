@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Atualiza a lista de canais IPTV do Jellyfin.
+
+Baixa as fontes M3U, testa cada stream pelo proxy SOCKS do casa e grava so os
+que respondem, mantendo logo, grupo e tvg-id. O teste sai pelo IP residencial de
+casa: canal geobloqueado para o Brasil responderia errado a partir da VPS.
+
+A lista anterior vira .bak antes de ser substituida.
+"""
+import concurrent.futures as cf
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+FONTES = os.environ.get(
+    "PLAYLIST_FONTES",
+    "https://iptv-org.github.io/iptv/countries/br.m3u",
+).split()
+
+PROXY = os.environ.get("PLAYLIST_PROXY", "socks5h://100.112.62.47:1080")
+SAIDA = Path(os.environ.get("PLAYLIST_SAIDA", "/srv/jellyfin/playlists/brasil.m3u"))
+UA = "Mozilla/5.0 (Linux; Android 12) ExoPlayerLib"
+TEMPO = 8
+PARALELO = 24
+
+
+def curl(args, segundos=TEMPO):
+    return subprocess.run(
+        ["curl", "-sS", "-m", str(segundos), "--proxy", PROXY, "-A", UA, *args],
+        capture_output=True, text=True, errors="ignore",
+    )
+
+
+def baixar(url):
+    r = curl(["-L", url], segundos=45)
+    if r.returncode != 0 or "#EXTM3U" not in r.stdout:
+        print(f"fonte falhou: {url}", file=sys.stderr)
+        return ""
+    return r.stdout
+
+
+def canais(texto):
+    extinf = None
+    for linha in texto.splitlines():
+        if linha.startswith("#EXTINF"):
+            extinf = linha
+        elif linha.startswith("http") and extinf:
+            yield extinf, linha.strip(), extinf.split(",", 1)[-1].strip()
+            extinf = None
+
+
+def testa(item):
+    extinf, url, nome = item
+    r = curl(["-r", "0-1024", "-w", "\n%{http_code}", url])
+    pedacos = r.stdout.rsplit("\n", 1)
+    codigo = pedacos[-1].strip() if len(pedacos) > 1 else ""
+    corpo = pedacos[0] if len(pedacos) > 1 else ""
+    vivo = codigo in ("200", "206") and ("#EXTM3U" in corpo or corpo[:1] in ("\x47", "\x00") or len(corpo) > 200)
+    return extinf, url, nome, vivo, codigo or r.returncode
+
+
+def main():
+    inicio = time.time()
+    vistos = set()
+    todos = []
+    for fonte in FONTES:
+        texto = baixar(fonte)
+        for item in canais(texto):
+            chave = (item[2].lower(), item[1])
+            if chave not in vistos:
+                vistos.add(chave)
+                todos.append(item)
+
+    if not todos:
+        print("nenhuma fonte respondeu, lista mantida", file=sys.stderr)
+        return 1
+
+    with cf.ThreadPoolExecutor(max_workers=PARALELO) as ex:
+        resultados = list(ex.map(testa, todos))
+
+    vivos = [r for r in resultados if r[3]]
+    if not vivos:
+        print("nenhum canal respondeu, lista mantida", file=sys.stderr)
+        return 1
+
+    if SAIDA.exists():
+        shutil.copy2(SAIDA, SAIDA.with_suffix(".m3u.bak"))
+
+    SAIDA.parent.mkdir(parents=True, exist_ok=True)
+    SAIDA.write_text("#EXTM3U\n" + "\n".join(f"{e}\n{u}" for e, u, *_ in vivos) + "\n")
+
+    mortos = len(resultados) - len(vivos)
+    motivos = {}
+    for r in resultados:
+        if not r[3]:
+            motivos[str(r[4])] = motivos.get(str(r[4]), 0) + 1
+    detalhe = ", ".join(f"{k}={v}" for k, v in sorted(motivos.items(), key=lambda x: -x[1])[:5])
+    print(
+        f"fontes={len(FONTES)} canais={len(resultados)} vivos={len(vivos)} mortos={mortos} "
+        f"{('motivos: ' + detalhe) if detalhe else ''} em {time.time() - inicio:.0f}s"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
