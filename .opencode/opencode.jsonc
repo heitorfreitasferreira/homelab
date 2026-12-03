@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "geoffrey",
+  "mcp": {
+    "servers": {
+      "anytype": {
+        "type": "local",
+        "command": ["/home/heitor/homelab/scripts/hermes/anytype-mcp.sh"],
+        "cwd": "/home/heitor/homelab"
+      }
+    }
+  }
+}

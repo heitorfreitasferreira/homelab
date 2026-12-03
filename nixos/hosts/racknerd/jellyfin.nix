@@ -22,7 +22,7 @@ in
     environment = {
       TZ = "America/Sao_Paulo";
     };
-    extraOptions = [ "--network=apps" "--memory=640m" ];
+    extraOptions = [ "--network=apps" "--memory=640m" "--health-start-period=180s" ];
   };
 
   systemd.services.jellyfin-playlist = {

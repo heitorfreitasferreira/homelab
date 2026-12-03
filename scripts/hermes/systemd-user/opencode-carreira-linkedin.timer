@@ -1,8 +1,8 @@
 [Unit]
-Description=Carreira: rascunho semanal de LinkedIn, sexta as 18:40
+Description=Carreira: rascunho semanal de LinkedIn, sabado as 09:00
 
 [Timer]
-OnCalendar=Fri 18:40
+OnCalendar=Sat 09:00
 Persistent=true
 AccuracySec=1min
 
