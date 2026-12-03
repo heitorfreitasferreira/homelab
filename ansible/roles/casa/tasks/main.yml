@@ -159,6 +159,47 @@
     daemon_reload: true
   tags: [proxy]
 
+# --- Jellyfin para a TV: o casa encaminha para a tailnet ---------------------------------
+- name: socat installed
+  ansible.builtin.apt:
+    name: socat
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+  tags: [jellyfin]
+
+- name: socat do Jellyfin (LAN para a tailnet)
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/jellyfin-tv.service
+    mode: "0644"
+    content: |
+      [Unit]
+      Description=Encaminha o Jellyfin da tailnet para a TV da sala
+      After=network-online.target tailscaled.service
+      Wants=network-online.target
+
+      [Service]
+      ExecStart=/usr/bin/socat TCP-LISTEN:{{ casa_jellyfin_listen }},fork,reuseaddr TCP:{{ casa_jellyfin_destino }}
+      Restart=always
+      RestartSec=5
+      DynamicUser=yes
+      NoNewPrivileges=yes
+      ProtectSystem=strict
+      ProtectHome=yes
+      PrivateTmp=yes
+
+      [Install]
+      WantedBy=multi-user.target
+  tags: [jellyfin]
+
+- name: socat do Jellyfin rodando
+  ansible.builtin.systemd_service:
+    name: jellyfin-tv.service
+    state: started
+    enabled: true
+    daemon_reload: true
+  tags: [jellyfin]
+
 # --- Servidor: tampa fechada, sem suspender, watchdog, disco, temperatura ------------------
 - name: systemd drop-in directories
   ansible.builtin.file:

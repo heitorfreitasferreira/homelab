@@ -23,6 +23,8 @@ table inet casa {
 
     # DHCP do Huawei e a rede local de casa.
     udp sport 67 udp dport 68 accept
+    # Jellyfin para a TV da sala.
+    ip saddr {{ casa_lan_cidr }} tcp dport {{ casa_jellyfin_listen }} accept
     ip saddr {{ casa_lan_cidr }} accept
     ip6 saddr fe80::/10 accept
   }

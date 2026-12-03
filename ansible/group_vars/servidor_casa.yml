@@ -30,6 +30,11 @@ casa_proxy_ip: 100.112.62.47
 casa_proxy_port: 1080
 casa_proxy_client: 100.104.129.86
 
+# Encaminhamento do Jellyfin para a TV da sala: a Mi Box nao esta na tailnet, o
+# casa esta nos dois lados. TCP puro, a TV fala http com o casa.
+casa_jellyfin_listen: 8096
+casa_jellyfin_destino: 100.104.129.86:8098
+
 # Satelite de voz (Linux Voice Assistant 1.1.18). Microfone e caixa USB/P2 no proprio `casa`.
 # O HA conecta pela ESPHome API em 127.0.0.1:6053.
 casa_lva_image: ghcr.io/ohf-voice/linux-voice-assistant@sha256:089f321a4e7408c61fbcd1ec691eb073961be022d651139f32b0dbead9b2af58
