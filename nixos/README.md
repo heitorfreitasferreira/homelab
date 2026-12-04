@@ -21,7 +21,7 @@ nixos/
 | Entradas publicas | Caddy com Let's Encrypt: nuvem, audio, pedidos, securo e casa `.htrlab.duckdns.org` |
 | Entradas da tailnet | Tailscale Services do proprio no: grafana, home, pihole, waha, prowlarr, transmission, metricas, securo-mcp |
 | Metricas | VictoriaMetrics, vmalert, Alertmanager (Telegram), blackbox e Grafana nativos |
-| Agentes | Hermes (gateway e dashboard), OpenCode e Anytype em systemd, binarios no home via nix-ld |
+| Agentes | Hermes (gateway e dashboard) e Anytype em systemd, binarios no home via nix-ld |
 | Backup | restic diario no R2 (`htr-backups/restic/racknerd`), com dumps e snapshots SQLite antes |
 
 Dados dos apps em `/srv/<app>`. Portas em 127.0.0.1: nextcloud 8081, securo 8000 (api),
@@ -55,7 +55,7 @@ reinstalar o Debian 13 pelo painel da RackNerd e restaurar desse backup.
    `authorized_keys.d/htr` e ninguem entra por SSH (achado no ensaio).
    Opcoes usadas no ensaio: `--target-host htr@<ip> --post-kexec-ssh-port 22`.
 7. Restaurar `/srv`, `/home/htr`, os bancos (pg_restore com `--no-owner` e `ALTER ... OWNER`),
-   reinstalar Hermes (git no commit do manifesto), OpenCode, Anytype e os custom_apps do Nextcloud
+   reinstalar Hermes (git no commit do manifesto), Anytype e os custom_apps do Nextcloud
    (`occ app:install memories previewgenerator`).
 8. Conferir cada app, devolver o Pi-hole ao DNS global e rebaixar os audiobooks pelo transmission.
 

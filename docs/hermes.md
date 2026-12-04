@@ -50,7 +50,6 @@ aceitando conversa.
 - Autenticacao por usuario e senha. Usuario `heitor`, senha em
   `~/.config/opencode-secrets/hermes-dashboard.txt` no notebook.
 - O dashboard escuta em `127.0.0.1:9119` e o Tailscale serve publica em 8443.
-  443 continua com o OpenCode.
 - `dashboard.public_url` esta em `https://racknerd.tail76c1c6.ts.net:8443`. O
   hostname publico liga o gate de autenticacao mesmo com bind local.
 - As variaveis `HERMES_DASHBOARD_BASIC_AUTH_USERNAME`,
@@ -86,7 +85,7 @@ um perfil do Hermes, com SOUL, memoria, skills, MCPs e crons proprios.
 | Carreira (`carreira`) | vagas, CV, candidaturas, LinkedIn, recrutadores | `vagas`, `linkedin-posts`, `hotmail-graph`, `email-inbox-triage`, `multi-mail`, `pdf`, `blocked-page-recovery` | nenhum | `~/.hermes/vagas` |
 | Financas (`financas`) | Securo, orcamento, financiamento e obra, FGTS, holerite, 13o, ponto | `securo-finance`, `ponto-jornada`, `pdf` | `securo` | `~/.hermes` |
 | Casa (`casa`) | Home Assistant: robo, ar, chuva, TV, solar, usuarios da familia | `home-assistant-ops` | `home-assistant` | `~` |
-| Ops (`ops`) | NixOS e comin, alertas, Grafana, Tailscale, Pi-hole, Nextcloud, OpenCode, o proprio Hermes | `homelab-ops`, `hermes-agent`, `peer-agent-briefs`, `github` | `grafana`, `tailscale`, `pihole` | `~/homelab` |
+| Ops (`ops`) | NixOS e comin, alertas, Grafana, Tailscale, Pi-hole, Nextcloud, o proprio Hermes | `homelab-ops`, `hermes-agent`, `peer-agent-briefs`, `github` | `grafana`, `tailscale`, `pihole` | `~/homelab` |
 | Hilbert (`hilbert`) | vida a dois com a Vitoria: datas, presentes, ideias, viagens | `relacao`, `whatsapp`, `anytype-api` | `anytype` | `~` |
 
 - Perfis em `~/.hermes/profiles/<nome>/`. Titulo e descricao no `profile.yaml`
@@ -102,8 +101,8 @@ um perfil do Hermes, com SOUL, memoria, skills, MCPs e crons proprios.
   Geoffrey. A chuva roda so das 07:00 as 22:30.
 - O Ops delega trabalho pesado com
   `python3 ~/.hermes/scripts/opencode-delegar.py --titulo "..." @briefing.md`:
-  tenta o OpenCode do notebook (`100.90.131.64:49375`) e, sem resposta em 4 s,
-  abre no da racknerd (`127.0.0.1:49374`), sempre no agente `plan`. A senha do
+  abre no OpenCode do notebook (`100.90.131.64:49375`), sempre no agente `plan`.
+  Sem resposta em 4 s, o script sai com `nenhum OpenCode respondeu`. A senha do
   notebook fica em `~/.config/hermes-secrets/opencode-notebook.password`.
 
 ### Hilbert

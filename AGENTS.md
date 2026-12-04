@@ -6,8 +6,8 @@ Este repositorio declara o homelab pessoal. A fonte de verdade das escolhas e
 ## Topologia
 
 - `racknerd`: VPS em 23.254.208.229, **NixOS 26.05**, Tailscale. Roda o
-  Nextcloud, o Securo, o Pi-hole, os audiobooks, o monitoring, o Hermes, o
-  OpenCode e o Anytype. Nada e exposto fora da tailnet.
+  Nextcloud, o Securo, o Pi-hole, os audiobooks, o monitoring, o Hermes e
+  o Anytype. Nada e exposto fora da tailnet.
 - `casa`: Positivo C14CR21, Celeron B800, 2 GB, Debian 13, Podman Quadlet.
   Roda o Home Assistant e o Matter Hub. E subnet router de `192.168.100.0/24`
   na tailnet. Ainda provisionado por Ansible (`ansible/casa.yml`).
@@ -102,9 +102,8 @@ nunca escreva segredo no Anytype e nao use os spaces `7bef7m` nem `723ija`.
 - Pagina inicial (Glance) em `home.tail76c1c6.ts.net`.
 - Grafana em `grafana.tail76c1c6.ts.net`, metricas em
   `metricas.tail76c1c6.ts.net`.
-- OpenCode em `racknerd.tail76c1c6.ts.net` (443 da tailnet), o dashboard do
-  Hermes em `racknerd.tail76c1c6.ts.net:8443` e o Webapp do Hermes em
-  `racknerd.tail76c1c6.ts.net:9443`.
+- O dashboard do Hermes em `racknerd.tail76c1c6.ts.net:8443` e o Webapp do
+  Hermes em `racknerd.tail76c1c6.ts.net:9443`.
 - Backup: wal-g (WAL e base diaria do Postgres) e restic diario, os dois no R2
   em `htr-backups`.
 - Browser do Hermes: o interno, no Bot Screen de cada bot (Chromium visivel na
@@ -126,7 +125,6 @@ nunca escreva segredo no Anytype e nao use os spaces `7bef7m` nem `723ija`.
 - Mudanca: edite o repo, `git add`, `git commit` e `git push`. O comin aplica.
   Rollback: `git revert` e push, ou `nixos-rebuild --rollback` no host.
 - Estado do deploy: `systemctl status comin` e `journalctl -u comin`.
-- Logs do OpenCode: `journalctl -u opencode -n 100 --no-pager`.
 - Logs do Hermes: `journalctl -u hermes-gateway -n 100 --no-pager` e
   `~/.hermes/logs/gateway.log`.
 - Estado do Hermes: `hermes gateway status`, `hermes doctor`.

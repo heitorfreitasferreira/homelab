@@ -18,7 +18,7 @@ excecao, reconcilie no repo e deixe o comin voltar ao estado declarado.
 ## Nos
 
 - `racknerd`: VPS NixOS 26.05, sempre ligada. Roda os apps em containers podman,
-  o Postgres nativo, o Caddy, a Tailscale, o monitoring, o Hermes, o OpenCode e o
+  o Postgres nativo, o Caddy, a Tailscale, o monitoring, o Hermes e o
   Anytype. Nada e exposto fora da tailnet, exceto as cinco entradas do Caddy.
 - `casa`: notebook em casa, Debian 13, Podman Quadlet, Home Assistant e Matter
   Hub. Provisionado por `ansible/casa.yml`.
@@ -51,8 +51,8 @@ securo-worker, securo-frontend, securo-mcp, waha, pihole, audiobookshelf,
 readmeabook, prowlarr, transmission, glance). Banco: `postgresql.service`.
 Entradas: `caddy.service`. Metricas: `victoriametrics.service`,
 `vmalert-homelab.service`, `alertmanager.service`, `grafana.service`.
-Agentes: `hermes-gateway.service`, `hermes-dashboard.service`,
-`opencode.service`, `anytype.service` (de usuario).
+Agentes: `hermes-gateway.service`, `hermes-dashboard.service` e
+`anytype.service` (de usuario).
 
 ## Backup
 
@@ -105,7 +105,7 @@ podman run --rm -i -v /srv/audiobooks/readmeabook/pgdata:/var/lib/postgresql/dat
   su postgres -c "$B/pg_ctl -D /var/lib/postgresql/data -w stop" >/dev/null' < /var/backup/readmeabook/readmeabook.dump
 ```
 
-Por fim, suba os containers e os timers, reinstale Hermes, OpenCode e Anytype
+Por fim, suba os containers e os timers, reinstale Hermes e Anytype
 como no `nixos/README.md`, e confira cada app.
 
 ```bash
