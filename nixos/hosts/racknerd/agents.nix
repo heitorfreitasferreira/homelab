@@ -1,4 +1,4 @@
-# Agentes do usuario htr: Hermes (gateway do Telegram e dashboard), OpenCode e Anytype.
+# Agentes do usuario htr: Hermes (gateway do Telegram e dashboard) e Anytype.
 # Os binarios vivem no home (instaladores proprios de cada um) e rodam pelo nix-ld.
 # As unidades replicam as do Debian, com o PATH do NixOS no lugar de /usr/bin.
 {
@@ -165,36 +165,6 @@ in
       Restart = "always";
       MemoryHigh = "600M";
       MemoryMax = "768M";
-    };
-  };
-
-  systemd.services.opencode = {
-    description = "OpenCode server";
-    after = [
-      "network-online.target"
-      "tailscaled.service"
-    ];
-    wants = [ "network-online.target" ];
-    wantedBy = [ "multi-user.target" ];
-    unitConfig = {
-      StartLimitIntervalSec = 60;
-      StartLimitBurst = 5;
-      ConditionPathExists = "${home}/.opencode/bin/opencode";
-    };
-    environment = {
-      HOME = home;
-      PATH = lib.mkForce "${home}/.opencode/bin:${home}/.local/bin:/usr/local/bin:${sysPath}";
-      TERM = "dumb";
-    };
-    serviceConfig = {
-      Type = "simple";
-      User = "htr";
-      Group = "htr";
-      WorkingDirectory = "${home}/homelab";
-      ExecStart = "${home}/.opencode/bin/opencode serve --service";
-      Restart = "on-failure";
-      RestartSec = 5;
-      SuccessExitStatus = 143;
     };
   };
 

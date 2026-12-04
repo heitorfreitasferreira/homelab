@@ -62,7 +62,6 @@ in
       "/home/htr/.hermes/cache"
       "/home/htr/.cache"
       "/home/htr/.npm"
-      "/home/htr/.opencode"
       "/home/htr/.local/share/claude"
       "/home/htr/.local/share/uv"
     ];

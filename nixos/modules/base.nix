@@ -94,7 +94,7 @@
     };
   };
 
-  # Binarios prontos (Hermes, OpenCode, Anytype) esperam um /lib64/ld-linux.
+  # Binarios prontos (Hermes, Anytype) esperam um /lib64/ld-linux.
   programs.nix-ld.enable = true;
 
   zramSwap = {

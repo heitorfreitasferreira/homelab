@@ -20,7 +20,6 @@
   # Bot do Telegram e sessao do WhatsApp sao unicos: so a producao conecta.
   systemd.services.hermes-gateway.wantedBy = lib.mkForce [ ];
   systemd.services.hermes-dashboard.wantedBy = lib.mkForce [ ];
-  systemd.services.opencode.wantedBy = lib.mkForce [ ];
   virtualisation.oci-containers.containers.waha.autoStart = false;
   # O worker do Securo consome a fila restaurada do Redis e chama a Pluggy de verdade.
   virtualisation.oci-containers.containers.securo-worker.autoStart = false;
