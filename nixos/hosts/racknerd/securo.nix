@@ -89,6 +89,14 @@ in
       "--loglevel=info"
       "--concurrency=1"
     ];
+    securo-beat = app [
+      "celery"
+      "-A"
+      "app.worker"
+      "beat"
+      "--loglevel=info"
+      "--schedule=/app/data/celerybeat-schedule"
+    ];
     securo-mcp =
       app [
         "uvicorn"
@@ -113,7 +121,7 @@ in
     };
   };
 
-  systemd.services = lib.genAttrs [ "podman-securo-backend" "podman-securo-worker" "podman-securo-mcp" ] (
+  systemd.services = lib.genAttrs [ "podman-securo-backend" "podman-securo-worker" "podman-securo-mcp" "podman-securo-beat" ] (
     _: {
       after = [ "postgresql-passwords.service" ];
       wants = [ "postgresql-passwords.service" ];
