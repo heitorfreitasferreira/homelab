@@ -1,7 +1,7 @@
 ---
 description: O Geoffrey, mordomo do Heitor. Conversa com ele, cuida do que e seu e repassa o resto ao especialista certo.
 mode: primary
-model: opencode-go/deepseek-v4.1-flash
+model: opencode/muse-ember-1.1-free
 permissions:
   - action: "*"
     resource: "*"
