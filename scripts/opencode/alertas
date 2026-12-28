@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Alertas novos e resolvidos do Alertmanager desde a ultima rodada. Calado se nada mudou.
+# Alerta que continua aberto volta a ser citado a cada 24 h. O Watchdog fica de fora.
+set -euo pipefail
+estado="${XDG_STATE_HOME:-$HOME/.local/state}/opencode-rotinas"
+mkdir -p "$estado"
+antes="$estado/alertas.json"
+[ -s "$antes" ] || echo '{}' >"$antes"
+url="${ALERTMANAGER_URL:-http://127.0.0.1:9093}/api/v2/alerts?active=true&silenced=false&inhibited=false"
+agora=$(curl -fsS -m 15 "$url")
+novo=$(jq -n --argjson a "$agora" --slurpfile e "$antes" --argjson t "$(date +%s)" '
+  $e[0] as $v
+  | ($a | map(select(.labels.alertname != "Watchdog"))) as $f
+  | {msgs: (
+      [$f[] | . as $x | select(($v[$x.fingerprint].t // 0) < $t - 86400)
+        | "ALERTA [\(.labels.severity)] \(.labels.alertname) \(.labels.instance // ""): \(.annotations.summary // "") (desde \(.startsAt))"]
+      + [$v | to_entries[] | select(.key as $k | $f | any(.fingerprint == $k) | not)
+        | "RESOLVIDO: \(.value.nome)"]),
+     estado: ($f | map({key: .fingerprint, value: {
+        nome: "\(.labels.alertname) \(.labels.instance // "")",
+        t: (if ($v[.fingerprint].t // 0) < $t - 86400 then $t else $v[.fingerprint].t end)}}) | from_entries)}')
+jq -r '.msgs[]' <<<"$novo"
+jq '.estado' <<<"$novo" >"$antes.tmp"
+mv "$antes.tmp" "$antes"
