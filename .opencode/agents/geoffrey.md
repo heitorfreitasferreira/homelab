@@ -40,6 +40,9 @@ permissions:
     resource: "*"
     effect: ask
   - action: shell
+    resource: "/home/htr/homelab/scripts/opencode/rotina *"
+    effect: allow
+  - action: shell
     resource: "ssh racknerd *"
     effect: allow
   - action: shell
