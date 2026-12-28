@@ -9,7 +9,7 @@ ContainerName=homeassistant
 Network=host
 Environment=TZ={{ timezone }}
 Volume=/var/lib/homeassistant:/config:Z
-PodmanArgs=--memory={{ casa_ha_memory }}
+PodmanArgs=--memory={{ casa_ha_memory }} --dns=192.168.100.1
 # Descoberta por DHCP e Bluetooth.
 AddCapability=NET_ADMIN NET_RAW
 

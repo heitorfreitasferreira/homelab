@@ -87,6 +87,52 @@ in
     ];
   };
 
+  # Config do HA no casa: tar gerado la com sudo, sem banco vivo nem caches,
+  # gravado em arquivo temporario e renomeado para entrar atomico no restic das 03:30.
+  systemd.services.ha-backup = {
+    description = "Backup do config do Home Assistant do casa";
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
+    environment.HOME = "/home/htr";
+    path = [
+      pkgs.coreutils
+      pkgs.gnutar
+      pkgs.openssh
+    ];
+    serviceConfig = {
+      Type = "oneshot";
+      User = "htr";
+      Group = "htr";
+    };
+    script = ''
+      set -eu
+      dir=/home/htr/ha-backup
+      mkdir -p "$dir"
+      tmp=$(mktemp "$dir/.ha-config.tgz.tmp.XXXXXX")
+      trap 'rm -f "$tmp"' EXIT
+      ssh -o BatchMode=yes -o ConnectTimeout=15 home@casa \
+        'sudo -n tar -czf - -C /var/lib/homeassistant \
+          --exclude="./home-assistant_v2.db*" \
+          --exclude="./home-assistant.log*" \
+          --exclude="./.cache" \
+          --exclude="./deps" \
+          --exclude="./tts" \
+          --exclude="./backups" \
+          --exclude="__pycache__" \
+          --exclude="*/__pycache__" \
+          .' > "$tmp"
+      mv "$tmp" "$dir/ha-config.tgz"
+      trap - EXIT
+    '';
+  };
+  systemd.timers.ha-backup = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "*-*-* 03:00:00";
+      Persistent = true;
+    };
+  };
+
   sops.secrets."restic_password" = { };
   sops.templates."restic.env".content = ''
     AWS_ACCESS_KEY_ID=${config.sops.placeholder."r2_backups_access_key_id"}
