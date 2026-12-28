@@ -107,8 +107,9 @@ in
       Group = "htr";
       WorkingDirectory = "${home}/homelab";
       ExecStart = "${home}/.opencode/bin/opencode serve --service";
-      Restart = "on-failure";
-      RestartSec = 5;
+      # O CLI para o servidor quando muda a config dele (`service set`, `pair --remote`).
+      Restart = "always";
+      RestartSec = 2;
       SuccessExitStatus = 143;
       MemoryHigh = "1536M";
       MemoryMax = "2G";
