@@ -17,9 +17,7 @@
   # O cron do Nextcloud apaga e gera objetos no bucket de producao.
   systemd.timers.nextcloud-cron.enable = false;
 
-  # Bot do Telegram e sessao do WhatsApp sao unicos: so a producao conecta.
-  systemd.services.hermes-gateway.wantedBy = lib.mkForce [ ];
-  systemd.services.hermes-dashboard.wantedBy = lib.mkForce [ ];
+  # As rotinas do OpenCode e a sessao do WhatsApp sao unicas: so a producao conecta.
   systemd.services.opencode.wantedBy = lib.mkForce [ ];
   virtualisation.oci-containers.containers.waha.autoStart = false;
   # O worker do Securo consome a fila restaurada do Redis e chama a Pluggy de verdade.

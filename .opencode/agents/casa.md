@@ -58,7 +58,7 @@ solar e usuarios da familia. O HA roda no host `casa`, acessivel pela tailnet.
 
 ## Acesso
 
-O MCP `home-assistant` nao esta no notebook. Use o fallback por ssh:
+Use o MCP `home-assistant`. Fallback por ssh:
 `ssh racknerd 'python3 ~/.hermes/scripts/ha.py ...'`, com o `ha.env` da racknerd.
 Para o host `casa`, `ssh home@casa`.
 

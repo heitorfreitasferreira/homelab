@@ -41,9 +41,9 @@ in
           ${ts} serve --service=svc:${name} --https=443 --bg http://127.0.0.1:${toString port}
         '') services
       )}
-      # No proprio: dashboard do Hermes (8443), Webapp do Hermes (9443) e Jellyfin (8096).
-      ${ts} serve --https=8443 --bg http://127.0.0.1:9119
-      ${ts} serve --https=9443 --bg http://127.0.0.1:9120
+      # No proprio: Jellyfin (8096). As portas do Hermes (8443 e 9443) sairam.
+      ${ts} serve --https=8443 off || true
+      ${ts} serve --https=9443 off || true
       ${ts} serve --https=8096 --bg http://127.0.0.1:8096
     '';
   };

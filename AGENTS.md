@@ -6,7 +6,7 @@ Este repositorio declara o homelab pessoal. A fonte de verdade das escolhas e
 ## Topologia
 
 - `racknerd`: VPS em 23.254.208.229, **NixOS 26.05**, Tailscale. Roda o
-  Nextcloud, o Securo, o Pi-hole, os audiobooks, o monitoring, o Hermes e
+  Nextcloud, o Securo, o Pi-hole, os audiobooks, o monitoring, o OpenCode e
   o Anytype. Nada e exposto fora da tailnet.
 - `casa`: Positivo C14CR21, Celeron B800, 2 GB, Debian 13, Podman Quadlet.
   Roda o Home Assistant e o Matter Hub. E subnet router de `192.168.100.0/24`
@@ -75,14 +75,15 @@ Este repositorio declara o homelab pessoal. A fonte de verdade das escolhas e
 
 ## Geoffrey e o space de organizacao
 
-O assistente se chama Geoffrey. Ele e o mordomo: o Heitor conversa so com ele, na
-Bot Chat do Webapp, e ele repassa o resto aos bots Carreira, Financas, Casa, Ops e
-Hilbert (`message_agent`). O Hilbert cuida da vida a dois com a parceira dele, e le o
-WhatsApp so por um proxy de leitura: nunca envia mensagem. O Telegram
-(`@personal_geoffrey_bot`) e o canal de aviso urgente e continua aceitando
-conversa, mas la o Geoffrey nao repassa aos bots.
-Os bots estao em `docs/hermes.md`, secao Bots. O schema, as colecoes, as areas, o
-fluxo e as rotinas do Anytype estao em `docs/geoffrey.md`. Use o MCP `anytype`,
+O assistente se chama Geoffrey e roda no OpenCode da racknerd (`opencode.service`,
+decisao 39). O Heitor conversa so com ele, na sessao BUTLER, pelo app ou pelo
+navegador, e ele despacha o resto aos subagentes em `.opencode/agents/`. O acesso
+de fora e o tunel nativo do OpenCode, com senha. O Hilbert le o WhatsApp so por um
+proxy de leitura: nunca envia mensagem. O Hermes e o Telegram sairam. Os scripts e
+dados antigos seguem em `~/.hermes`, e as rotinas usam.
+As rotinas sao automacoes do OpenCode presas a essa sessao. As de script passam por
+`scripts/opencode/rotina`, que so escreve na conversa quando ha saida. O schema, as
+colecoes e as areas do Anytype estao em `docs/geoffrey.md`. Use o MCP `anytype`,
 nunca escreva segredo no Anytype e nao use os spaces `7bef7m` nem `723ija`.
 
 ## Servicos
@@ -96,23 +97,13 @@ nunca escreva segredo no Anytype e nao use os spaces `7bef7m` nem `723ija`.
   `http://192.168.100.207:8123`.
 - Pi-hole com `hostNetwork` e DNS preso em `tailscale0`, web em `:8053`.
   E o DNS global da tailnet.
-- Monitoring: VictoriaMetrics, vmalert, Alertmanager e Grafana. Os alertas vao
-  para o Ops do Hermes, que filtra e passa ao Geoffrey (`docs/hermes.md`, secao
-  Alertas).
+- Monitoring: VictoriaMetrics, vmalert, Alertmanager e Grafana. A automacao "Alertas
+  do homelab" le o Alertmanager a cada 5 min e avisa na conversa.
 - Pagina inicial (Glance) em `home.tail76c1c6.ts.net`.
 - Grafana em `grafana.tail76c1c6.ts.net`, metricas em
   `metricas.tail76c1c6.ts.net`.
-- O dashboard do Hermes em `racknerd.tail76c1c6.ts.net:8443` e o Webapp do
-  Hermes em `racknerd.tail76c1c6.ts.net:9443`.
 - Backup: wal-g (WAL e base diaria do Postgres) e restic diario, os dois no R2
   em `htr-backups`.
-- Browser do Hermes: o interno, no Bot Screen de cada bot (Chromium visivel na
-  racknerd). As sessoes vem do Chrome do notebook por
-  `scripts/hermes/hermes-sessoes-bots` (sem bancos, Google, Microsoft, trabalho,
-  paineis de infraestrutura, contas de IA e homelab). O trafego sai pelo
-  `microsocks` do casa, porque o IP da VPS e barrado no Cloudflare de parte dos
-  sites de vaga. Senha, 2FA e captcha continuam pelo Take over no Webapp. STT
-  ainda sem substituto.
 - Vagas: `vagas-buscar` e skill `vagas`, runbook em `docs/vagas.md`. Preparar e
   abrir o formulario e o padrao. Nunca envie candidatura sem confirmacao.
 - Email: use `hermes-mail` (`accounts`, `list`, `search`, `read`, `send`).
@@ -125,14 +116,7 @@ nunca escreva segredo no Anytype e nao use os spaces `7bef7m` nem `723ija`.
 - Mudanca: edite o repo, `git add`, `git commit` e `git push`. O comin aplica.
   Rollback: `git revert` e push, ou `nixos-rebuild --rollback` no host.
 - Estado do deploy: `systemctl status comin` e `journalctl -u comin`.
-- Logs do Hermes: `journalctl -u hermes-gateway -n 100 --no-pager` e
-  `~/.hermes/logs/gateway.log`.
-- Estado do Hermes: `hermes gateway status`, `hermes doctor`.
+- OpenCode: `systemctl status opencode`, `journalctl -u opencode -n 100 --no-pager` e
+  `~/.local/share/opencode/log/opencode.log`.
 - Estado do Anytype: `systemctl --user status anytype`.
 - Antes de reiniciar algo, avise e espere aprovacao.
-- O gateway do Hermes reinicia todo dia as 04:30 pelo
-  `hermes-gateway-restart.timer`. Se os MCPs sumirem do indice de ferramentas,
-  o Hermes pode se reiniciar sozinho, sem pedir e sem sudo: avise e rode
-  `date > ~/.hermes/reiniciar.pedido`. A unidade `.path` dispara o servico, que
-  espera 20 s e reinicia o gateway por fora, entao a resposta sai antes da
-  queda. O gateway volta em cerca de 1 min. No maximo 3 vezes a cada 15 min.

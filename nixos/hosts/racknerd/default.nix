@@ -24,9 +24,9 @@
   networking.hostName = "racknerd";
 
   # O comin usa um checkout proprio e nao reinicia quando a config muda.
-  # Este timer mantem o clone de trabalho do Hermes, que e o cwd dele, no main.
+  # Este timer mantem o clone de trabalho do OpenCode, que e o cwd dele, no main.
   systemd.services.homelab-sync = {
-    description = "Atualiza o clone de trabalho do Hermes";
+    description = "Atualiza o clone de trabalho do OpenCode";
     after = [ "network-online.target" ];
     wants = [ "network-online.target" ];
     path = [ pkgs.openssh ];

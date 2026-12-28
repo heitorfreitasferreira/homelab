@@ -1,4 +1,5 @@
-# Agentes do usuario htr: OpenCode, Hermes (gateway do Telegram e dashboard) e Anytype.
+# Agentes do usuario htr: OpenCode e Anytype. O Hermes saiu na decisao 39, os dados e
+# scripts dele seguem em ~/.hermes porque as rotinas do OpenCode usam.
 # Os binarios vivem no home (instaladores proprios de cada um) e rodam pelo nix-ld.
 # As unidades replicam as do Debian, com o PATH do NixOS no lugar de /usr/bin.
 {
@@ -9,24 +10,7 @@
 }:
 let
   home = "/home/htr";
-  hermesBin = "${home}/.hermes/hermes-agent/.hermes/bin/hermes";
   sysPath = "/run/wrappers/bin:/run/current-system/sw/bin";
-  hermesPath = lib.concatStringsSep ":" [
-    "${home}/.hermes/tools/node-26.12.1-linux-x64/bin"
-    "${home}/.hermes/tools/npm-12.2.2-linux-x64/bin"
-    "${home}/.hermes/hermes-agent/node_modules/.bin"
-    "${home}/.local/bin"
-    "/usr/local/sbin"
-    sysPath
-    "/usr/local/bin"
-  ];
-  hermesEnv = {
-    HOME = home;
-    USER = "htr";
-    LOGNAME = "htr";
-    PATH = lib.mkForce hermesPath;
-    HERMES_HOME = "${home}/.hermes";
-  };
   # Scripts do Hermes que estao no repo, com o Python do Nix no shebang.
   script =
     name: src:
@@ -86,88 +70,6 @@ in
     ProxyBypassRules = "localhost,127.0.0.1,::1,100.64.0.0/10,*.ts.net";
   };
 
-  systemd.services.hermes-gateway = {
-    description = "Hermes Agent Gateway - Messaging Platform Integration";
-    after = [ "network-online.target" ];
-    wants = [ "network-online.target" ];
-    wantedBy = [ "multi-user.target" ];
-    unitConfig = {
-      StartLimitIntervalSec = 0;
-      ConditionPathExists = hermesBin;
-    };
-    environment = hermesEnv // {
-      HERMES_SUPERVISED_CHILD = "1";
-    };
-    serviceConfig = {
-      Type = "simple";
-      User = "htr";
-      Group = "htr";
-      WorkingDirectory = "${home}/.hermes";
-      ExecStart = "${hermesBin} gateway run";
-      ExecReload = "${pkgs.coreutils}/bin/kill -USR1 $MAINPID";
-      ExecStop = "-${hermesBin} --run-module gateway.systemd_stop_mark";
-      ExecStopPost = "-${hermesBin} --run-module gateway.cgroup_cleanup";
-      Restart = "always";
-      RestartSec = 5;
-      RestartForceExitStatus = 75;
-      SuccessExitStatus = 75;
-      RestartPreventExitStatus = 78;
-      KillMode = "mixed";
-      KillSignal = "SIGTERM";
-      TimeoutStopSec = 70;
-      # Com o Bot Screen aberto, tela e Chromium somam de 1,1 a 1,5 GB ao gateway.
-      MemoryHigh = "2560M";
-      MemoryMax = "3G";
-    };
-  };
-
-  # Reinicio diario: recarrega os MCPs stdio do gateway.
-  systemd.services.hermes-gateway-restart = {
-    description = "Reinicia o hermes-gateway (recarrega os MCPs stdio)";
-    # No maximo 3 reinicios a cada 15 min, mesmo que o pedido se repita.
-    unitConfig = {
-      StartLimitIntervalSec = 900;
-      StartLimitBurst = 3;
-    };
-    serviceConfig.Type = "oneshot";
-    script = ''
-      sleep 20
-      ${pkgs.systemd}/bin/systemctl restart hermes-gateway.service
-    '';
-  };
-  # O proprio Hermes pede reinicio sem sudo: date > ~/.hermes/reiniciar.pedido
-  systemd.paths.hermes-gateway-restart = {
-    wantedBy = [ "multi-user.target" ];
-    pathConfig.PathModified = "${home}/.hermes/reiniciar.pedido";
-  };
-
-  systemd.timers.hermes-gateway-restart = {
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnCalendar = "*-*-* 04:30:00 America/Sao_Paulo";
-      Persistent = false;
-    };
-  };
-
-  systemd.services.hermes-dashboard = {
-    description = "Hermes Agent Dashboard";
-    after = [ "network-online.target" ];
-    wants = [ "network-online.target" ];
-    wantedBy = [ "multi-user.target" ];
-    unitConfig.ConditionPathExists = "${home}/.local/bin/hermes";
-    environment = hermesEnv;
-    serviceConfig = {
-      Type = "simple";
-      User = "htr";
-      Group = "htr";
-      WorkingDirectory = "${home}/.hermes";
-      ExecStart = "${home}/.local/bin/hermes dashboard --host 127.0.0.1 --port 9119 --no-open";
-      Restart = "always";
-      MemoryHigh = "600M";
-      MemoryMax = "768M";
-    };
-  };
-
   # OpenCode com o Geoffrey e os subagentes. Escuta so em 127.0.0.1 e o acesso de fora e
   # pelo tunel nativo dele (`opencode pair --remote`, OpenTunnel), protegido por senha.
   # A senha fica em ~/.config/opencode/service.json, fora do git.
@@ -185,7 +87,7 @@ in
       HOME = home;
       USER = "htr";
       LOGNAME = "htr";
-      # node e python3 vem do Nix: os do Hermes saem junto com ele.
+      # node e python3 vem do Nix.
       PATH = lib.mkForce (
         lib.concatStringsSep ":" [
           "${home}/.opencode/bin"

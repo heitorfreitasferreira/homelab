@@ -57,8 +57,7 @@ FGTS, holerite, 13o e ponto.
 ## Onde ficam os dados
 
 Tudo na racknerd, por `ssh racknerd`. Os scripts `~/.hermes/scripts/securo-*.py`
-e os do ponto rodam la. O MCP `securo` nao esta no notebook, entao use os scripts
-e a API REST pela skill.
+e os do ponto rodam la. O MCP `securo` cobre o que os scripts nao leem.
 
 ## Regras
 

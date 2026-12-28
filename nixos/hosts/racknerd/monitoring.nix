@@ -148,11 +148,10 @@ in
     port = 9093;
     checkConfig = false;
     configuration = {
-      # Tudo vai para o Ops do Hermes, que descarta duplicata e decide o que passar.
-      # O backoff exponencial de alerta repetido fica no script da rota (alert-backoff.py):
-      # o repeat_interval de 1h so da a ele a chance de reavisar.
+      # O Alertmanager so guarda os alertas. Quem avisa e a automacao "Alertas do homelab"
+      # do OpenCode, que le a API a cada 5 min (scripts/opencode/alertas).
       route = {
-        receiver = "hermes";
+        receiver = "opencode";
         group_by = [
           "alertname"
           "instance"
@@ -168,41 +167,10 @@ in
             group_interval = "1m";
             repeat_interval = "1m";
           }
-          # Se a entrega ao Hermes falhar, o aviso vai direto ao Telegram.
-          {
-            receiver = "telegram";
-            matchers = [ ''alertname="NotificacaoFalhou"'' ];
-            repeat_interval = "6h";
-          }
         ];
       };
       receivers = [
-        {
-          name = "hermes";
-          webhook_configs = [
-            {
-              url = "http://127.0.0.1:8644/p/ops/webhooks/alertas";
-              send_resolved = true;
-              max_alerts = 30;
-              http_config.http_headers."X-Gitlab-Token".files = [ (cred "hermes") ];
-            }
-          ];
-        }
-        {
-          name = "telegram";
-          telegram_configs = [
-            {
-              bot_token_file = cred "telegram";
-              chat_id = 8568560413;
-              parse_mode = "";
-              send_resolved = true;
-              message = ''{{ if eq .Status "firing" }}ALERTA [{{ .CommonLabels.severity }}]{{ else }}RESOLVIDO{{ end }}: {{ .CommonLabels.alertname }}
-{{ range .Alerts }}- {{ .Annotations.summary }}
-  {{ if .Labels.instance }}instancia: {{ .Labels.instance }}{{ end }}{{ if .Labels.job }} ({{ .Labels.job }}){{ end }}
-{{ end }}'';
-            }
-          ];
-        }
+        { name = "opencode"; }
         {
           name = "healthchecks";
           webhook_configs = [
@@ -216,19 +184,9 @@ in
     };
   };
   systemd.services.alertmanager.serviceConfig.LoadCredential = [
-    "telegram:${config.sops.secrets."alertmanager_telegram_token".path}"
     "healthchecks:${config.sops.secrets."alertmanager_healthchecks_url".path}"
-    "hermes:${config.sops.secrets."alertmanager_hermes_webhook".path}"
   ];
-  sops.secrets."alertmanager_telegram_token" = { };
   sops.secrets."alertmanager_healthchecks_url" = { };
-  # Token da rota de alertas do Hermes (header X-Gitlab-Token). Legivel pelo htr para a
-  # rota do Hermes usar o mesmo valor.
-  sops.secrets."alertmanager_hermes_webhook" = {
-    owner = "htr";
-    mode = "0400";
-  };
-
   services.grafana = {
     enable = true;
     settings = {
