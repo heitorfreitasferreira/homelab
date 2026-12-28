@@ -5,8 +5,7 @@
     "servers": {
       "anytype": {
         "type": "local",
-        "command": ["/home/heitor/homelab/scripts/hermes/anytype-mcp.sh"],
-        "cwd": "/home/heitor/homelab"
+        "command": ["sh", "-c", "exec \"$HOME/homelab/scripts/hermes/anytype-mcp.sh\""]
       }
     }
   }

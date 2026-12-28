@@ -77,7 +77,7 @@ Este repositorio declara o homelab pessoal. A fonte de verdade das escolhas e
 
 O assistente se chama Geoffrey. Ele e o mordomo: o Heitor conversa so com ele, na
 Bot Chat do Webapp, e ele repassa o resto aos bots Carreira, Financas, Casa, Ops e
-Hilbert (`message_agent`). O Hilbert cuida da vida a dois com a Vitoria, e le o
+Hilbert (`message_agent`). O Hilbert cuida da vida a dois com a parceira dele, e le o
 WhatsApp so por um proxy de leitura: nunca envia mensagem. O Telegram
 (`@personal_geoffrey_bot`) e o canal de aviso urgente e continua aceitando
 conversa, mas la o Geoffrey nao repassa aos bots.

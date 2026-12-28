@@ -291,7 +291,8 @@ SERPAPI_KEY=...
 Use `--sources adzuna,jooble,serpapi`. O SerpApi Google Jobs e o que mais se
 aproxima dos resultados do LinkedIn. Nenhuma dessas chaves e do LinkedIn.
 
-As contas sao do `jogoshloko@gmail.com`, criadas em 27/11/2026. Limites:
+As contas ficam no `api.env` na racknerd, e a conta associada esta no Anytype
+(space `mrtfui`, Memoria Carreira). Limites:
 
 - **Jooble**: 100 buscas por dia. A chave e do `jooble.org` global: sem
   `--location` ou com `Remote` traz vaga remota em USD. Com `Brazil` traz pouca
@@ -308,8 +309,8 @@ residencial. Com o PC ligado, use `--sources linkedin-browser` para passar pelo
 Chromium do WSL. Sem PC, use a busca sincronizada do notebook em
 `buscas/latest.md`.
 
-Outra opcao sem chave sao os alertas de vaga do LinkedIn. Crie o alerta na conta
-`profheitorfreitas@gmail.com`, depois leia:
+Outra opcao sem chave sao os alertas de vaga do LinkedIn. Crie o alerta na conta de alerta dele (Anytype, space `mrtfui`,
+Memoria Carreira), depois leia:
 
 ```bash
 hermes-mail search --account profheitor "from:linkedin.com" --max 10
@@ -546,7 +547,7 @@ Regras que valem junto:
 
 **Validacao externa.** O **Jobscan** e uma das fontes de validacao, nao a unica.
 Depois da conferencia de cobertura, passe o PDF nele contra a descricao da vaga,
-pelo navegador, na conta do Heitor (login com o Google `jogoshloko@gmail.com`).
+pelo navegador, na conta do Heitor (login com o Google, e-mail no Anytype, Memoria Carreira).
 O alvo e match rate de 75% ou mais, como a propria Jobscan recomenda. Abaixo
 disso, ajuste so com termos que sejam verdade. O plano gratuito da 5 scans por
 mes e cada reescaneamento conta: gaste primeiro nas vagas em USD. Se o Jobscan
@@ -652,167 +653,21 @@ cidade fixa. Diga essa divergencia antes de preencher.
 
 ## Respostas padrão do formulário
 
-Ele já ditou estes dados e não quer responder de novo. Use direto, sem
-perguntar, e confira no formulário só o que for específico da vaga:
+Ele ja ditou os dados e nao quer responder de novo. Leia o Anytype (space
+`mrtfui`, Memoria Carreira) para nome, e-mail, telefone, cidade, LinkedIn, CPF,
+pretensao e nivel de ingles. Use direto e confira no formulario so o que for
+especifico da vaga.
 
-- Nome: Heitor Freitas Ferreira. E-mail: profheitorfreitas@gmail.com. Telefone:
-  +55 34 99112-1020. Empresa atual: Agromercantil. Cidade: Uberlândia, Minas
-  Gerais, Brasil. LinkedIn: `https://www.linkedin.com/in/heitorfreitasferreira`
-- Pretensão salarial: **12000**. Salário atual: em branco. Vaga que paga em
-  moeda estrangeira e pede **faixa** (banda de USD/EUR em checkbox) é decisão
-  dele: pergunte qual faixa. Se escolher uma para não travar o formulário, diga
-  a faixa escolhida em uma linha e ofereça trocar antes do envio, em vez de
-deixar ele descobrir no Submit
-- **CPF**: ele nunca ditou. Formulário brasileiro que exige CPF (o do QuintoAndar
-  no job-board do Greenhouse pede, com asterisco) fica pendente e você pede em
-  uma linha. Nunca invente número e nunca entregue o formulário como pronto com
-  o CPF vazio.
-- Inglês: **o nível mais alto da lista que o formulário renderizar**. O rótulo
-  muda por vaga mesmo dentro do mesmo board (`Proficient`, `Avançado`,
-  `Fluent / Native`), então leia as opções antes de casar por palavra e diga qual
-  escolheu. Espanhol: **Intermediário I** (`Intermediate`, `Intermediário`)
-- Origem: Linkedin. Sem parentes na empresa. Sem deficiência (quando a lista só
-  traz tipos de deficiência, deixe em branco ou `I prefer not to disclose`)
-- Pronome He/Him, gênero Cisgender Man / Homem Cisgênero, orientação
-  Heterosexual, raça Brown / Parda
+- Salario atual: em branco.
+- Vaga que paga em moeda estrangeira e pede faixa (banda de USD/EUR em checkbox)
+  e decisao dele: pergunte qual faixa. Se escolher uma para nao travar o
+  formulario, diga a faixa escolhida em uma linha e ofereca trocar antes do
+  envio, em vez de deixar ele descobrir no Submit.
+- Ingles: o nivel mais alto da lista que o formulario renderizar. O rotulo muda
+  por vaga (`Proficient`, `Avançado`, `Fluent / Native`), entao leia as opcoes
+  antes de casar por palavra.
+- Nunca invente dado pessoal. Se faltar, pergunte em uma linha.
 
-Continuam sendo decisão dele, e só dele: disponibilidade para presencial em outra
-cidade, mudança de cidade e qualquer narrativa longa sobre a carreira. Pergunte
-com opções fechadas e, se o `clarify` expirar, preencha o resto e deixe a
-pendência em uma linha.
-
-Os campos sao componentes React e nao aceitam `element.value = x`. A receita
-completa de preenchimento (setter nativo, clique por coordenada em react-select,
-armadilha do intl-tel-input, upload do PDF por base64 com DataTransfer) esta em
-`references/formulario-ats.md`. Leia antes de abrir o navegador, nao descubra no
-golpe.
-
-Quando a vaga tem **Candidatura simplificada** (Easy Apply), o formulário é do
-próprio LinkedIn, não de um ATS, e vale mais a pena: 12 páginas curtas, contato
-já preenchido do perfil e currículo aceito por upload. Duas travas custam tempo
-se você não souber: `select` nativo `required` ignora `.value` mais evento
-sintético e o `Avançar` não anda sem clique real mais teclado, e a pergunta que
-trava pode estar abaixo da dobra da mesma página. Receita em
-`references/formulario-ats.md`, seção "Candidatura simplificada do LinkedIn".
-
-O botão `Candidatura simplificada` pode não abrir modal nenhum mesmo com clique
-real: quando isso acontecer, não insista no LinkedIn. Leia
-`applicantTrackingSystemName` na URL da vaga e vá direto ao ATS (Lever,
-Greenhouse), que é quem recebe a candidatura de qualquer jeito. O LinkedIn só
-serve, nesse caso, para responder se já aplicou.
-
-Quando o clique funciona, o caminho é sempre o mesmo e vale reconhecer os três
-sinais: abre um `<dialog>` **Gostaria de compartilhar seu perfil?** com botão
-`Continuar` (clique nele, senão nada acontece), depois o ATS abre em **aba nova**
-(`Target.getTargets` mostra a página `Applicant Site` ou o domínio da empresa, e
-a aba atual nem muda de URL), e o aviso `A vaga foi movida para Em andamento em
-Clicou em candidatar-se` é só rastreamento de clique, **não** candidatura
-enviada. Se o botão na tela continuar dizendo `Candidatar-se` em vez de
-`Candidatura enviada`, não aplicou.
-
-Nem todo ATS é react-select: formulário em HTML comum (o da Canonical é assim)
-aceita preencher `select` pelo **texto da opção** mais evento `change`, e costuma
-traz **narrativas obrigatórias de texto longo** sobre a carreira, do tipo "onde
-você ganhou sua experiência mais notável em SRE" e a mesma pergunta para
-desenvolvimento. Rascunhe a partir do base, mostre o texto inteiro e espere o ok
-antes de enviar: eles leem essas respostas, não o CV. O mesmo formulário pede
-resultado da graduação, desempenho no ensino médio e número de empresas desde a
-formatura, que são fatos dele, não dedução sua.
-
-Nesse tipo de form o envio tem receita própria (revelar o form escondido, rolar
-até o botão, `requestSubmit()` e reconectar depois da navegação). Está em
-`references/formulario-ats.md`, seção "Formulário HTML comum e o envio".
-
-Antes de investir preenchimento, descubra **quem recebe a candidatura e se pede
-conta**. O cartão do LinkedIn mostra `Respostas gerenciadas fora do LinkedIn`
-quando o destino é ATS de terceiro, e o parâmetro `applicantTrackingSystemName`
-da URL nomeia o ATS. Se ao clicar em `Candidatar-se` abrir uma tela de login
-(BairesDev em `applicants.bairesdev.com`, Gupy em `<empresa>.gupy.io`), pare: a
-regra é não criar conta, então entregue ao Heitor o link direto e o CV pronto em
-vez de insistir no clique.
-
-Quando ele avisar que logou, o caminho reabre, mas saiba o que espera: a
-BairesDev não tem formulário por vaga, tem **perfil em 7 etapas** em
-`applicants.bairesdev.com/ahri`, a etapa 2 é o teste de competências e a **etapa
-5 é gravação de áudio ou vídeo em inglês**, que é dele. Faça as etapas de perfil,
-nunca o teste, e **pergunte sobre a gravação antes de começar**: perfil parado na
-etapa 5 é candidatura que não anda. O perfil vale para todas as vagas da empresa,
-então vale completar uma vez, mas **revise o que o perfil já tem**: os campos de
-último emprego vêm preenchidos de candidatura antiga e costumam estar
-desatualizados (empresa anterior, data de saída em vez de "trabalho atual").
-Corrija empresa, cargo e data de início para o emprego atual antes de avançar, e
-diga ao Heitor em uma linha o que mudou, senão ele descobre no recrutador. Receita de interação com o Angular Material em
-`references/formulario-ats.md`, seção "BairesDev".
-
-**Sem sessao salva, o Apply do Gupy cai em `/candidates/signin`.** A regra e nao
-criar conta: estacione a vaga com o motivo, entregue o link e peca para ele
-entrar no Chrome. Vaga que encerra no dia sai primeiro no relatorio, mesmo
-estacionada.
-
-Gupy (`<empresa>.gupy.io`) depois do login vira quatro passos e um Submit que não
-fecha por automação. Você preenche tudo e entrega o clique final; a receita e as
-armadilhas (banner de cookie por cima, radios `question-<id>`, etapa de
-`Salvar e continuar` que não anda) estão em `references/formulario-ats.md`, seção
-"Gupy".
-
-Perguntas de diversidade (deficiencia, pronome, genero, orientacao, raca) sao
-opcionais e sensiveis: use o bloco de respostas padrão acima e pergunte só o que
-não estiver nele. Quando a lista de raça não oferece `pardo`, as opções honestas
-são `Brown`, `Parda`, `Multiple Ethnic Groups` ou `Prefer not to say`, conforme o
-que o formulário trouxer.
-Regra que fecha o preenchimento: a prova de envio e o formulario sumir ou
-aparecer agradecimento, nao o clique ter sido despachado. Barrado pelo ATS, diga
-o que ficou pronto e entregue o clique final a ele.
-
-Quando o bloqueio for **captcha** (hCaptcha no Lever, reCAPTCHA no Greenhouse),
-não é falha sua nem do campo: o widget não sobe em sessão automatizada e só um
-humano resolve. Entregue o formulário já preenchido, diga que falta apenas
-aquilo, e não fique repetindo o clique. Antes de concluir isso, cheque se o
-`elementFromPoint` do botão devolve `IFRAME`: banner de cookie (`cc-window`) e
-overlay de captcha produzem o mesmo sintoma de "o Submit não faz nada".
-
-**Submit que volta com `There was an error verifying your application` é captcha
-não verificado, não validação de campo.** No Lever isso acontece também com
-clique humano no botão, e a página recarrega mantendo os campos de texto mas
-**zerando o anexo** (`input[name=resume].files.length` vira 0). Insistir na mesma
-sessão — reanexar e reenviar — repete o erro: registre a vaga como `estacionada`
-com essa mensagem no `aplicacoes.md`, pule as outras requisições do mesmo board
-e diga ao Heitor para tentar depois, por outra sessão ou pelo WhatsApp do
-recrutador. Reanexar o PDF e recentralizar o botão só vale a pena se ele ainda
-não tiver tentado enviar.
-
-Greenhouse que pede código: depois do Submit ele envia oito dígitos para o
-e-mail do candidato e mostra oito campos `#security-input-0..7`. Leia com
-`hermes-mail list --account profheitor` e preencha clicando em cada campo e
-usando `Input.insertText` com um caracter por vez. `keyDown` com `text` duplica
-o dígito e o código é recusado.
-
-Lever: a localização é autocomplete próprio. `Input.insertText` não dispara as
-sugestões, e `keyDown` com `text` mais `char` digita tudo em dobro. Use
-`keyDown` sem `text`, `char` com o caracter e `keyUp`, espere as divs
-`.dropdown-location` aparecerem e clique em `#location-0`. Só esse clique
-preenche o `#selectedLocation`, e sem ele o Submit não envia mesmo com o campo
-de texto preenchido.
-
-Se o trio de teclas não inserir nada (o campo continua vazio e não aparece
-sugestão), troque para o setter nativo com evento `input`, espere dois segundos e
-**leia de volta**: o próprio Lever reescreve o valor para a forma canônica
-(`Uberlândia, BRA`) e é esse texto que passa na validação. Valor que some depois
-do primeiro `input` volta com uma segunda passada, sem `change` nem `blur` — e
-antes de dizer que está pronto, rode a auditoria de `required` vazios: `location`
-é o campo que mais volta vazio.
-
-No Lever da CI&T o nível de espanhol é obrigatório mesmo em
-vaga que não pede espanhol, então pergunte o nível antes de chegar no fim do
-formulário.
-
-Pergunta sobre disponibilidade para escritório fixo em outra cidade, mudança de
-cidade ou pretensão salarial é decisão dele, sempre: pergunte com opções
-fechadas e, se o `clarify` expirar, preencha o resto e deixe a pendência em uma
-linha, em vez de escolher.
-
-Nao crie conta, nao aceite termo, nao responda teste tecnico e nao invente
-resposta de recrutador sem o Heitor confirmar.
 
 ## Candidatura por e-mail
 

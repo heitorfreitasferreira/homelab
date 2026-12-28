@@ -1,4 +1,4 @@
-# Agentes do usuario htr: Hermes (gateway do Telegram e dashboard) e Anytype.
+# Agentes do usuario htr: OpenCode, Hermes (gateway do Telegram e dashboard) e Anytype.
 # Os binarios vivem no home (instaladores proprios de cada um) e rodam pelo nix-ld.
 # As unidades replicam as do Debian, com o PATH do NixOS no lugar de /usr/bin.
 {
@@ -167,6 +167,69 @@ in
       MemoryMax = "768M";
     };
   };
+
+  # OpenCode com o Geoffrey e os subagentes. Escuta so em 127.0.0.1 e o acesso de fora e
+  # pelo tunel nativo dele (`opencode pair --remote`, OpenTunnel), protegido por senha.
+  # A senha fica em ~/.config/opencode/service.json, fora do git.
+  systemd.services.opencode = {
+    description = "OpenCode server";
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
+    wantedBy = [ "multi-user.target" ];
+    unitConfig = {
+      StartLimitIntervalSec = 60;
+      StartLimitBurst = 5;
+      ConditionPathExists = "${home}/.opencode/bin/opencode";
+    };
+    environment = {
+      HOME = home;
+      USER = "htr";
+      LOGNAME = "htr";
+      # node e python3 vem do Nix: os do Hermes saem junto com ele.
+      PATH = lib.mkForce (
+        lib.concatStringsSep ":" [
+          "${home}/.opencode/bin"
+          (lib.makeBinPath [
+            pkgs.nodejs
+            pkgs.python3
+          ])
+          "${home}/.local/bin"
+          sysPath
+        ]
+      );
+      TERM = "dumb";
+    };
+    serviceConfig = {
+      Type = "simple";
+      User = "htr";
+      Group = "htr";
+      WorkingDirectory = "${home}/homelab";
+      ExecStart = "${home}/.opencode/bin/opencode serve --service";
+      Restart = "on-failure";
+      RestartSec = 5;
+      SuccessExitStatus = 143;
+      MemoryHigh = "1536M";
+      MemoryMax = "2G";
+    };
+  };
+
+  # Os agentes usam `ssh racknerd` tambem no notebook. Aqui o nome volta para o proprio host.
+  programs.ssh.extraConfig = ''
+    Host racknerd
+      HostName 127.0.0.1
+      User htr
+      IdentityFile ~/.ssh/homelab_agentes
+      IdentitiesOnly yes
+    Host casa
+      HostName 100.112.62.47
+      IdentityFile ~/.ssh/homelab_agentes
+      IdentitiesOnly yes
+  '';
+
+  # Chave dos agentes, aceita so a partir do proprio host.
+  users.users.htr.openssh.authorizedKeys.keys = [
+    ''from="127.0.0.1,::1" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG6azFqPjf19Z3yPCj/G5UVyaQoEHqQ141FBqXH26rZo agentes@racknerd''
+  ];
 
   # Anytype do Geoffrey (decisao 31), como servico de usuario com lingering.
   systemd.user.services.anytype = {

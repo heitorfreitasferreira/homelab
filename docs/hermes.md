@@ -86,7 +86,7 @@ um perfil do Hermes, com SOUL, memoria, skills, MCPs e crons proprios.
 | Financas (`financas`) | Securo, orcamento, financiamento e obra, FGTS, holerite, 13o, ponto | `securo-finance`, `ponto-jornada`, `pdf` | `securo` | `~/.hermes` |
 | Casa (`casa`) | Home Assistant: robo, ar, chuva, TV, solar, usuarios da familia | `home-assistant-ops` | `home-assistant` | `~` |
 | Ops (`ops`) | NixOS e comin, alertas, Grafana, Tailscale, Pi-hole, Nextcloud, o proprio Hermes | `homelab-ops`, `hermes-agent`, `peer-agent-briefs`, `github` | `grafana`, `tailscale`, `pihole` | `~/homelab` |
-| Hilbert (`hilbert`) | vida a dois com a Vitoria: datas, presentes, ideias, viagens | `relacao`, `whatsapp`, `anytype-api` | `anytype` | `~` |
+| Hilbert (`hilbert`) | vida a dois com a parceira dele: datas, presentes, ideias, viagens | `relacao`, `whatsapp`, `anytype-api` | `anytype` | `~` |
 
 - Perfis em `~/.hermes/profiles/<nome>/`. Titulo e descricao no `profile.yaml`
   (`ui_meta.hermes-bots.title`). Esse bloco liga o Bot Mode e o `message_agent`.
@@ -107,7 +107,7 @@ um perfil do Hermes, com SOUL, memoria, skills, MCPs e crons proprios.
 
 ### Hilbert
 
-- Cuida do namoro a distancia com a Vitoria: datas, presentes, ideias e viagens.
+- Cuida do namoro a distancia com a parceira dele: datas, presentes, ideias e viagens.
   Space proprio no Anytype (`r3ujxy`), com Presentes, Datas, Gente, Viagens e
   Painel.
 - WhatsApp **so de leitura**, para nao mandar mensagem no lugar dele. O Caddy
@@ -150,7 +150,7 @@ um perfil do Hermes, com SOUL, memoria, skills, MCPs e crons proprios.
 - Skill `productivity/google-workspace`, detalhes em
   `docs/google-workspace.md`.
 - Token e client secret em `~/.hermes`, modo 600, fora do git.
-- `--check` e `--check-live` passam. A conta `jogoshloko@gmail.com` esta em
+- `--check` e `--check-live` passam. A conta a conta Google dele esta em
   Test users do projeto `hermes-htr`.
 
 ## LinkedIn
@@ -254,12 +254,12 @@ PY
 ## Fontes de vagas com chave
 
 - `~/.hermes/vagas/api.env` (600): `JOOBLE_KEY`, `SERPAPI_KEY`, `ADZUNA_APP_ID`,
-  `ADZUNA_APP_KEY` e `WAHA_READ_KEY`. Contas do `jogoshloko@gmail.com`, criadas
+  `ADZUNA_APP_KEY` e `WAHA_READ_KEY`. Contas do a conta Google dele, criadas
   em 27/11/2026.
 - Jooble: 100 buscas por dia, chave do `jooble.org` global. SerpApi: plano Free,
   250 buscas por mes. Adzuna: 25 chamadas de teste no total, ate cadastrar cartao
   e escolher plano.
-- Jobscan: conta pelo Google `jogoshloko@gmail.com`, plano gratis com 5 scans
+- Jobscan: conta pelo Google a conta Google dele, plano gratis com 5 scans
   por mes. E uma das fontes de validacao do CV, nao a unica.
 - O MCP do Indeed (`mcp.indeed.com/claude/mcp`) so aceita o conector do Claude: o
   OAuth do Hermes volta `invalid_client`. A entrada `indeed` ficou com

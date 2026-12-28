@@ -7,7 +7,7 @@ Drive, Contatos, Sheets e Docs.
 
 - Cliente OAuth: `hermes`, tipo Computador, no projeto `hermes-htr`.
 - Client ID: `604658049002-vhko97cbut51pvegt8orno6v0ugp2bct.apps.googleusercontent.com`.
-- Conta autorizada: `jogoshloko@gmail.com`, adicionada em Test users do Google
+- Conta autorizada: a conta Google dele, adicionada em Test users do Google
   Auth Platform. O app esta em modo Testing, entao so os test users entram.
 - Em Testing, o refresh token expira em 7 dias. Para uso permanente, publique o
   app (os escopos de Gmail passam por verificacao) ou refaca o consentimento a

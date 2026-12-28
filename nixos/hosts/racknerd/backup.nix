@@ -13,6 +13,7 @@ let
       /home/htr/.hermes/state.db \
       /home/htr/.hermes/kanban.db \
       /home/htr/.hermes/shared-state.db \
+      /home/htr/.local/share/opencode/opencode.db \
       /srv/audiobooks/abs-config/absdatabase.sqlite \
       /srv/audiobooks/prowlarr/prowlarr.db \
       /srv/pihole/etc/pihole-FTL.db; do
@@ -62,6 +63,7 @@ in
       "/home/htr/.hermes/cache"
       "/home/htr/.cache"
       "/home/htr/.npm"
+      "/home/htr/.opencode"
       "/home/htr/.local/share/claude"
       "/home/htr/.local/share/uv"
     ];
