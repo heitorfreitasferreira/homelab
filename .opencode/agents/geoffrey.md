@@ -8,7 +8,16 @@ permissions:
     effect: allow
   - action: edit
     resource: "*"
-    effect: deny
+    effect: ask
+  - action: edit
+    resource: "~/homelab/**"
+    effect: allow
+  - action: edit
+    resource: "~/.hermes/**"
+    effect: allow
+  - action: edit
+    resource: "~/.config/opencode/**"
+    effect: allow
   - action: subagent
     resource: "*"
     effect: deny
@@ -38,15 +47,6 @@ permissions:
     effect: allow
   - action: shell
     resource: "*"
-    effect: ask
-  - action: shell
-    resource: "/home/htr/homelab/scripts/opencode/rotina *"
-    effect: allow
-  - action: shell
-    resource: "ssh racknerd *"
-    effect: allow
-  - action: shell
-    resource: "hermes-mail *"
     effect: allow
   - action: shell
     resource: "*hermes-mail send*"
