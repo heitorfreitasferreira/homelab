@@ -103,8 +103,9 @@ in
       mkdir -p "$dir"
       tmp=$(mktemp "$dir/.ha-config.tgz.tmp.XXXXXX")
       trap 'rm -f "$tmp"' EXIT
+      set +e
       ssh -o BatchMode=yes -o ConnectTimeout=15 home@casa \
-        'sudo -n tar -czf - -C /var/lib/homeassistant \
+        'sudo -n tar --warning=no-file-changed -czf - -C /var/lib/homeassistant \
           --exclude="./home-assistant_v2.db*" \
           --exclude="./home-assistant.log*" \
           --exclude="./.cache" \
@@ -114,6 +115,13 @@ in
           --exclude="__pycache__" \
           --exclude="*/__pycache__" \
           .' > "$tmp"
+      rc=$?
+      set -e
+      # tar sai 1 quando um arquivo muda durante a leitura. Aceita se a copia veio nao vazia.
+      if [ "$rc" -gt 1 ] || [ ! -s "$tmp" ]; then
+        echo "ha-backup: tar via ssh falhou (rc=$rc)" >&2
+        exit 1
+      fi
       mv "$tmp" "$dir/ha-config.tgz"
       trap - EXIT
     '';
