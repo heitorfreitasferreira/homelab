@@ -13,7 +13,7 @@ permissions:
     resource: "~/homelab/**"
     effect: allow
   - action: edit
-    resource: "~/.hermes/**"
+    resource: "~/.geoffrey/**"
     effect: allow
   - action: edit
     resource: "~/.config/opencode/**"
@@ -49,7 +49,7 @@ permissions:
     resource: "*"
     effect: allow
   - action: shell
-    resource: "*hermes-mail send*"
+    resource: "*geoffrey-mail send*"
     effect: ask
 ---
 

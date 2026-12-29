@@ -3,7 +3,7 @@
 
 Fontes: LinkedIn guest, LinkedIn pelo Chrome do notebook, Remotive, RemoteOK,
 We Work Remotely, Adzuna, Jooble, SerpApi Google Jobs e grupos do WhatsApp pelo
-WAHA. As fontes com chave leem ~/.hermes/vagas/api.env. Nao aplica em vaga
+WAHA. As fontes com chave leem ~/.geoffrey/vagas/api.env. Nao aplica em vaga
 nenhuma. So coleta e ordena.
 """
 from __future__ import annotations
@@ -251,7 +251,7 @@ class SourceUnavailable(RuntimeError):
 
 def api_keys() -> dict[str, str]:
     keys = dict(os.environ)
-    path = Path.home() / ".hermes/vagas/api.env"
+    path = Path.home() / ".geoffrey/vagas/api.env"
     if path.is_file():
         for line in path.read_text().splitlines():
             line = line.strip()

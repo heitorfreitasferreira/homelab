@@ -22,11 +22,11 @@ algo que fez. Leia o digest antes de escrever.
 
 ## Entradas
 
-- `/home/htr/.hermes/linkedin/latest.md`: digest gerado no notebook com git log
+- `/home/htr/.geoffrey/linkedin/latest.md`: digest gerado no notebook com git log
   dos repos, relatorios do fluxo eventually e o ESTADO dos posts.
-- `/home/htr/.hermes/linkedin/ESTADO.md`: posts ja publicados.
-- `/home/htr/.hermes/linkedin/DRAFTS.md`: rascunhos ja gerados.
-- `/home/htr/.hermes/linkedin/drafts/`: um arquivo markdown por rascunho.
+- `/home/htr/.geoffrey/linkedin/ESTADO.md`: posts ja publicados.
+- `/home/htr/.geoffrey/linkedin/DRAFTS.md`: rascunhos ja gerados.
+- `/home/htr/.geoffrey/linkedin/drafts/`: um arquivo markdown por rascunho.
 
 ## Perfil do autor
 
@@ -68,7 +68,7 @@ Kubernetes, GitOps, Argo CD, Docker, PostgreSQL, Chromium, WSL, CI/CD.
 3. Escolha um tema concreto, com uma decisao e um trade-off. Evite lista de
    ferramentas e evite repetir tema ja publicado ou rascunhado.
 4. Escreva o post e confira o tamanho com contagem de caracteres.
-5. Salve em `/home/htr/.hermes/linkedin/drafts/AAAA-MM-DD-slug.md`.
+5. Salve em `/home/htr/.geoffrey/linkedin/drafts/AAAA-MM-DD-slug.md`.
 6. Acrescente uma linha em `DRAFTS.md` com data, slug e tema. O arquivo é uma
    lista com hifen (`- AAAA-MM-DD slug: RASCUNHO. tema`), nao tabela: linha de
 tabela no meio da lista destoa e ele le o arquivo no editor.
@@ -79,12 +79,12 @@ Nao edite `ESTADO.md`. Ele reflete o que foi publicado no notebook.
 
 ## Onde o fluxo vive
 
-Os arquivos em `/home/htr/.hermes/linkedin/` são a fonte de texto. O estado
+Os arquivos em `/home/htr/.geoffrey/linkedin/` são a fonte de texto. O estado
 visível fica no Anytype, space `mrtfui`, tipo `post_linkedin` na coleção
 `LinkedIn`: um objeto por post, com `Status` (Ideia, Rascunho, Revisado,
 Publicado, Descartado), `Tema`, `Data de publicação`, `Arquivo` e `Link`. O
 plano de criação e a lista de objetos estão em
-`/home/htr/.hermes/linkedin/anytype-plan.json`.
+`/home/htr/.geoffrey/linkedin/anytype-plan.json`.
 
 Toda vez que gerar um rascunho, crie ou atualize o objeto correspondente com
 `Status: Rascunho` e o nome do arquivo. Quando o Heitor disser que publicou,
@@ -133,7 +133,7 @@ rastreamento e idioma, nao conta.
 **Login no Chromium headless, receita que funciona:**
 
 1. Credencial vai para o cofre da **racknerd**, onde o `browser_vault` le:
-   `hermes vault add` no shell dele, tipo `login`, origem exatamente
+   o comando de cofre dele no shell, tipo `login`, origem exatamente
    `https://www.linkedin.com` (o cofre so preenche na origem identica). O cofre
    do app do desktop nao chega ao agente. `browser_vault action=save_login`
    dentro de sessao de agente falha com `prompt_unavailable`: nao conte com ela.
@@ -197,9 +197,9 @@ e-mail, e funciona enquanto o PC estiver ligado. Mantenha o job de e-mail como
 rede de seguranca para quando o PC estiver desligado, e nao responda nada sem o
 texto dele.
 
-O vigia direto e um script sem LLM, `/home/htr/.hermes/scripts/linkedin-mensagens.py` (na racknerd),
+O vigia direto e um script sem LLM, `/home/htr/.geoffrey/scripts/linkedin-mensagens.py` (na racknerd),
 que conecta no CDP, abre `/messaging/` e lista as conversas; o estado fica em
-`racknerd:/home/htr/.hermes/linkedin/mensagens-vistas.json` e so o que e novo vai para o stdout.
+`racknerd:/home/htr/.geoffrey/linkedin/mensagens-vistas.json` e so o que e novo vai para o stdout.
 Job correspondente: `no_agent`, `*/30 8-22 * * *`, e stdout vazio nao envia
 nada. Duas consequencias do desenho, ambas intencionais: quando o PC esta
 desligado o script nao acha o CDP e sai com codigo 0 em silencio, e ele navega a
@@ -211,11 +211,11 @@ que e o ativo das candidaturas. Diga isso uma vez, quando ele pedir para o
 agente publicar, e pare de repetir a cada mensagem.
 
 **Vigiar mensagens sem sessao funciona por e-mail.** O LinkedIn notifica por
-mensagem, e o `hermes-mail` le isso sem violar contrato:
+mensagem, e o `geoffrey-mail` le isso sem violar contrato:
 
 ```bash
-ssh racknerd hermes-mail accounts                                          # o que esta conectado
-ssh racknerd hermes-mail search --account hotmail "from:linkedin.com" --max 20
+ssh racknerd geoffrey-mail accounts                                          # o que esta conectado
+ssh racknerd geoffrey-mail search --account hotmail "from:linkedin.com" --max 20
 ```
 
 Separe mensagem de pessoa de alerta automatico: `jobalerts-noreply@linkedin.com`
@@ -250,7 +250,7 @@ mostra, nao de um tema generico.
 
 ## Vagas aplicadas e notebook offline
 
-- Leia `racknerd:/home/htr/.hermes/vagas/aplicacoes.md`, `lista.md` e `buscas/latest.md` junto
+- Leia `racknerd:/home/htr/.geoffrey/vagas/aplicacoes.md`, `lista.md` e `buscas/latest.md` junto
   com o digest.
 - Um tema pode sair dos requisitos de uma vaga que o Heitor esta perseguindo.
   Escreva sobre a tecnologia ou o problema, nunca sobre a empresa, o recrutador

@@ -46,7 +46,7 @@ done
 [ "${SEM_TAILSCALE:-0}" = 1 ] || sync "$F/var/lib/tailscale" /var/lib/tailscale
 sync "$F/home/htr" /home/htr
 
-# /usr/local: scripts e modulos npm usados pelo Hermes (o binario do k3s nao veio no backup).
+# /usr/local: scripts e modulos npm usados no host (o binario do k3s nao veio no backup).
 sync "$F/usr/local/lib" /usr/local/lib
 sync "$F/usr/local/bin" /usr/local/bin
 
@@ -60,9 +60,6 @@ put_sqlite() {
 }
 put_sqlite audiobookshelf_audiobookshelf-config__absdatabase.sqlite /srv/audiobooks/abs-config/absdatabase.sqlite "$(ssh_ "stat -c %u:%g /srv/audiobooks/abs-config")"
 put_sqlite audiobookshelf_prowlarr-config__prowlarr.db /srv/audiobooks/prowlarr/prowlarr.db 1000:1000
-for db in state kanban shared-state; do
-  put_sqlite ".hermes__$db.db" "/home/htr/.hermes/$db.db" 1000:1000
-done
 
 # Postgres nativo: Nextcloud no banco app, Securo no securo (pgvector criado antes, como superusuario).
 ssh_ "sudo -u postgres psql -v ON_ERROR_STOP=1 -d securo -c 'CREATE EXTENSION IF NOT EXISTS vector'"

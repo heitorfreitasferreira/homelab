@@ -31,7 +31,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Renderiza CV Markdown em PDF A4.")
     parser.add_argument("source")
     parser.add_argument("--out")
-    parser.add_argument("--css", default=str(Path.home() / ".hermes/vagas/cv.css"))
+    parser.add_argument("--css", default=str(Path.home() / ".geoffrey/vagas/cv.css"))
     parser.add_argument("--lang", choices=["en", "pt"], default="en")
     parser.add_argument("--keep-emoji", action="store_true")
     args = parser.parse_args()

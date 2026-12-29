@@ -23,7 +23,7 @@ casa_matterhub_http_port: 8482
 casa_matterhub_serve_port: 8443
 casa_matterhub_host: casa.tail76c1c6.ts.net
 
-# Proxy SOCKS do navegador dos bots do Hermes: o trafego sai pelo IP de casa, porque o
+# Proxy SOCKS do navegador dos agentes do Geoffrey: o trafego sai pelo IP de casa, porque o
 # racknerd e barrado no Cloudflare do Indeed, Glassdoor, Catho, Jooble e Vagas.com.br.
 # Escuta so na tailnet e so o racknerd alcanca (DECISIONS.md, item 37).
 casa_proxy_ip: 100.112.62.47

@@ -15,12 +15,12 @@ HA 2026.11.1 em container Podman no host `casa`, publicado em
    `light__HassLightSet`, `vacuum__HassVacuumStart/ReturnToBase/CleanArea`,
    `homeassistant__call_action`, `render_template`, `search__search`,
    `history__get_history`, `system_log__*`, `config__*`, `spook__*`.
-2. Fallback REST: `ssh racknerd 'python3 ~/.hermes/scripts/ha.py ...'` com
+2. Fallback REST: `ssh racknerd 'python3 ~/.geoffrey/scripts/ha.py ...'` com
    `state`, `entities`, `vacuum`, `call <domain> <service> [json]`.
-- O MCP some do indice por idle e `hermes mcp list` segue dizendo enabled:
-   peça restart do gateway, nada de mexer na config.
+- O MCP some do indice por idle e segue listado como ativo:
+  peca restart do servico do OpenCode, nada de mexer na config.
 - Criar token sem passar valor pelo chat:
-  `read -rsp 'Token HA: ' T && printf 'HA_URL=...\nHA_TOKEN=%s\n' "$T" > ~/.hermes/ha.env && chmod 600 ~/.hermes/ha.env`.
+  `read -rsp 'Token HA: ' T && printf 'HA_URL=...\nHA_TOKEN=%s\n' "$T" > ~/.geoffrey/ha.env && chmod 600 ~/.geoffrey/ha.env`.
 - Testar o servidor MCP: `POST <HA_URL>/api/mcp` com JSON-RPC `initialize`,
   `tools/list`, header `Accept: application/json, text/event-stream`, resposta
   em SSE.
@@ -66,7 +66,7 @@ HA 2026.11.1 em container Podman no host `casa`, publicado em
 
 `chuva.py` a cada 30 min: fala quando a previsao horaria cruza 50% ou 0,3 mm na
 proxima hora e meia. Cooldown de 3h, quebra so se piorar. Estado em
-`~/.hermes/chuva-estado.json`.
+`~/.geoffrey/chuva-estado.json`.
 
 ## Alexa e Matter
 

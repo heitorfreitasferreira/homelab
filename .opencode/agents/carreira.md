@@ -25,7 +25,7 @@ permissions:
     resource: "~/agromercantil/**"
     effect: deny
   - action: read
-    resource: "~/.hermes/**"
+    resource: "~/.geoffrey/**"
     effect: deny
   - action: shell
     resource: "*"
@@ -64,9 +64,9 @@ ssh) e como usar o Chrome dele pelo MCP `browse`.
 
 ## Fluxo
 
-1. Tenha as infos dele: curriculo base, tracker e dados do Hermes.
+1. Tenha as infos dele: curriculo base, tracker e dados em `~/.geoffrey`.
 2. Busque vagas na fonte da skill.
-3. Adapte o curriculo base para a vaga com `hermes-cv`.
+3. Adapte o curriculo base para a vaga com `geoffrey-cv`.
 4. Aplique: preencha o formulario, anexe o CV e envie.
 5. Deixe a aba aberta quando precisar dele: captcha, 2FA ou login.
 6. Em caso de duvida, pergunte. O Geoffrey repassa ao Heitor e volta com a

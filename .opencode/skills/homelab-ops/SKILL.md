@@ -27,18 +27,16 @@ Topologia, caminhos de escrita e o roster de MCPs estao no `AGENTS.md` e no
    ainda da timeout muda a culpa para transporte.
 3. Prove com `scripts/dns_probe.py` (UDP cru) contra o resolver do sistema e o
    que deveria responder. Cite os A records.
-4. Ferramenta ausente com `hermes mcp list` enabled e evict de stdio no gateway:
-   nada a corrigir na config, peca restart e siga por HTTP.
-5. MagicDNS responde so em `100.100.100.100`. Resolver publico devolve NXDOMAIN
+4. MagicDNS responde so em `100.100.100.100`. Resolver publico devolve NXDOMAIN
    para a zona da tailnet. O resolver do homelab e o Pi-hole preso na
    `tailscale0`.
-6. Edicao de DNS no host toca `/etc/resolv.conf` e a linha `dns-nameservers` de
+5. Edicao de DNS no host toca `/etc/resolv.conf` e a linha `dns-nameservers` de
    `/etc/network/interfaces`, senao o `ifup` volta o antigo. `/etc/hosts`
    resolve sempre e disfarca meia aplicacao.
 
 ## Armadilhas
 
-- Wrapper de MCP (`~/.config/opencode/mcp/*.sh`, `~/.config/hermes/mcp/*.sh`)
+- Wrapper de MCP (`~/.config/opencode/mcp/*.sh`)
   exporta token inline. Nao leia o arquivo: recupere so os nomes com
   `strings $(command -v <bin>) | grep -oE '\bPREFIX_[A-Z_]+\b' | sort -u`.
 - Arquivo inteiro com scrape config em plain scalar falha a validacao: edite com

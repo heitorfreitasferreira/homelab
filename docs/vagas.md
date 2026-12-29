@@ -1,31 +1,31 @@
 # Vagas e candidaturas
 
-Fluxo do Hermes para buscar vagas, medir aderencia, preparar candidatura e
+Fluxo do Geoffrey para buscar vagas, medir aderencia, preparar candidatura e
 alimentar posts de LinkedIn. O notebook e a fonte de verdade do curriculo e do
 workspace. A racknerd recebe a ultima copia no pacote diario das 18:20.
 
 ## Dados na racknerd
 
-- `~/.hermes/vagas/curriculo-base.md` e `.en.md`
-- `~/.hermes/vagas/regras-curriculo.md`
-- `~/.hermes/vagas/ESTADO.md`
-- `~/.hermes/vagas/triagem.md`
-- `~/.hermes/vagas/lista.md`
-- `~/.hermes/vagas/descricoes/<slug>.md`
-- `~/.hermes/vagas/buscas/latest.md`
-- `~/.hermes/vagas/aplicacoes.md`
-- `~/.hermes/linkedin/latest.md`
+- `~/.geoffrey/vagas/curriculo-base.md` e `.en.md`
+- `~/.geoffrey/vagas/regras-curriculo.md`
+- `~/.geoffrey/vagas/ESTADO.md`
+- `~/.geoffrey/vagas/triagem.md`
+- `~/.geoffrey/vagas/lista.md`
+- `~/.geoffrey/vagas/descricoes/<slug>.md`
+- `~/.geoffrey/vagas/buscas/latest.md`
+- `~/.geoffrey/vagas/aplicacoes.md`
+- `~/.geoffrey/linkedin/latest.md`
 
-O pacote e gerado por `scripts/hermes/hermes-activity-digest` no notebook. Se a
-linha `Gerado em` do `latest.md` tiver mais de dois dias, o notebook esta
-desligado. Use o ultimo pacote e diga que esta desatualizado.
+O pacote vinha do digest diario do notebook, removido na migracao para o
+Geoffrey. Se a linha `Gerado em` do `latest.md` tiver mais de dois dias, o
+notebook esta desligado. Use o ultimo pacote e diga que esta desatualizado.
 
 ## Buscar
 
 ```bash
 vagas-buscar "platform engineer" --location Brazil --limit 10
 vagas-buscar "sre" --sources remotive,remoteok,wwr --limit 10
-vagas-buscar "devops" --json --out ~/.hermes/vagas/buscas/2026-11-19.json
+vagas-buscar "devops" --json --out ~/.geoffrey/vagas/buscas/2026-11-19.json
 ```
 
 Fontes: LinkedIn guest, Remotive, RemoteOK, We Work Remotely e, na racknerd, os
@@ -43,7 +43,7 @@ vagas-buscar "platform engineer" --location Brazil --limit 10 \
 
 ## Fontes com chave
 
-Adzuna, Jooble e SerpApi Google Jobs leem `~/.hermes/vagas/api.env`, modo `600`:
+Adzuna, Jooble e SerpApi Google Jobs leem `~/.geoffrey/vagas/api.env`, modo `600`:
 
 ```bash
 ADZUNA_APP_ID=...
@@ -88,7 +88,7 @@ Para criar a chave na racknerd sem ela passar pela tela:
     -H "X-Api-Key: $ADMIN" -H 'Content-Type: application/json' \
     -d '{"isAdmin":false,"session":"heitor","isActive":true,"actions":{"read":true,"send":false,"control":false,"setting":false,"app":false,"delete":false}}' \
     | python3 -c 'import json,sys; print("WAHA_READ_KEY=" + json.load(sys.stdin)["key"])' \
-    >> ~/.hermes/vagas/api.env )
+    >> ~/.geoffrey/vagas/api.env )
 ```
 
 Erros na linha `Fontes indisponiveis`: `401` e chave revogada, `422` e sessao
@@ -101,7 +101,7 @@ LinkedIn nao tem chave pessoal de busca. O limite e por IP: a VPS e datacenter,
 o notebook e residencial. Com o Chrome do notebook ligado,
 `--sources linkedin-browser` passa pelo perfil real dele
 (`http://100.90.131.64:9222`). Sem o notebook, use a busca sincronizada e, para
-rotina, alertas de vaga do LinkedIn lidos por `hermes-mail`. Nao use cookie de
+rotina, alertas de vaga do LinkedIn lidos por `geoffrey-mail`. Nao use cookie de
 sessao para scraping.
 
 ## Aderencia
@@ -117,7 +117,7 @@ numero, certificacao ou experiencia.
 
 ## Preparar
 
-Crie `~/.hermes/vagas/aplicacoes/<slug>/` com:
+Crie `~/.geoffrey/vagas/aplicacoes/<slug>/` com:
 
 - `vaga.md`: empresa, cargo, link, idioma, requisitos e foco.
 - `cv-derivado.md`: derivado do base no idioma certo, seguindo as regras.
@@ -130,8 +130,8 @@ Crie `~/.hermes/vagas/aplicacoes/<slug>/` com:
 Gere o PDF na VPS, sem Chromium:
 
 ```bash
-hermes-cv ~/.hermes/vagas/aplicacoes/<slug>/cv-derivado.md \
-  --out "$HOME/.hermes/vagas/aplicacoes/<slug>/Heitor Freitas Ferreira - CV.pdf" \
+geoffrey-cv ~/.geoffrey/vagas/aplicacoes/<slug>/cv-derivado.md \
+  --out "$HOME/.geoffrey/vagas/aplicacoes/<slug>/Heitor Freitas Ferreira - CV.pdf" \
   --lang en
 ```
 
@@ -149,9 +149,9 @@ conversa. Nao crie conta, nao aceite termo e nao responda teste tecnico sozinho.
 Para vaga por e-mail, o envio usa o `profheitor` e o anexo do PDF:
 
 ```bash
-hermes-mail send --account profheitor \
-  --draft ~/.hermes/vagas/aplicacoes/<slug>/email.md \
-  --attach "$HOME/.hermes/vagas/aplicacoes/<slug>/Heitor Freitas Ferreira - CV.pdf" \
+geoffrey-mail send --account profheitor \
+  --draft ~/.geoffrey/vagas/aplicacoes/<slug>/email.md \
+  --attach "$HOME/.geoffrey/vagas/aplicacoes/<slug>/Heitor Freitas Ferreira - CV.pdf" \
   --yes
 ```
 
@@ -161,4 +161,4 @@ O `--yes` so entra depois da confirmacao. Sem ele, o comando recusa o envio.
 
 Um post ligado a vaga usa o tema tecnico dos requisitos, nunca a empresa, o
 recrutador, o link ou o status da candidatura. A skill `linkedin-posts` gera o
-rascunho. O job semanal so entrega no Telegram, nao publica.
+rascunho. A rotina semanal entrega na conversa do Geoffrey, nao publica.

@@ -24,13 +24,13 @@ mesmo diretorio que o AudioBookshelf ve como `/audiobooks`.
   gravados direto em `/audiobooks` (`TRANSMISSION_DOWNLOAD_DIR` temporario).
 - O ReadMeABook esta de pe, mas o wizard nao foi concluido (`setupComplete: false`).
 - O Prowlarr tem login local (`admin`), porque a versao nova exige autenticacao para
-  ouvir em rede. A senha e a API key ficam em `~/.hermes/books.env` na racknerd
+  ouvir em rede. A senha e a API key ficam em `~/.geoffrey/books.env` na racknerd
   (`PROWLARR_USER`, `PROWLARR_PASS`, `PROWLARR_API_KEY`), modo 600.
 
 ## Prowlarr e indexadores
 
 1. Entrar em `https://prowlarr.tail76c1c6.ts.net` com `admin` e a senha de
-   `~/.hermes/books.env` (`PROWLARR_PASS`).
+   `~/.geoffrey/books.env` (`PROWLARR_PASS`).
 2. Settings > Indexers > Add Indexer > MyAnonamouse, colar o cookie `mam_id` da sessao
    logada no site. Vale como credencial: trocar o cookie e trocar a senha.
 3. A API key fica em Settings > General e ja esta no `books.env` (`PROWLARR_API_KEY`).
@@ -61,22 +61,20 @@ O wizard do primeiro acesso nao tem senha: entre nele logo depois do sync.
 
 Os 5 livros ja estao na biblioteca. O RMAB marca "In Your Library" e nao vai pedir de novo.
 
-## Skill do Hermes
+## Skill livros
 
-O Hermes pede e baixa livros com a skill `livros` e o cliente `hermes-books`,
+O Geoffrey pede e baixa livros com a skill `livros` e o cliente `geoffrey-books`,
 que fala com Prowlarr (127.0.0.1:9696), Transmission (127.0.0.1:9091) e
 AudioBookshelf (127.0.0.1:13378). Roda na racknerd, usuario `htr`.
 
-O cliente vem do `nixos/hosts/racknerd/agents.nix`. So o env e a skill sao
-criados a mao:
+O cliente vem do `nixos/hosts/racknerd/agents.nix` e a skill mora no repo,
+em `.opencode/skills/livros/`. So o env e criado a mao:
 
 ```sh
-install -d ~/.hermes/skills/livros
-install -m 644 scripts/hermes/skills/livros/SKILL.md ~/.hermes/skills/livros/SKILL.md
-install -m 600 /dev/null ~/.hermes/books.env
+install -m 600 /dev/null ~/.geoffrey/books.env
 ```
 
-Em `~/.hermes/books.env`:
+Em `~/.geoffrey/books.env`:
 
 ```sh
 ABS_TOKEN=...            # AudioBookshelf > Settings > API Keys, para a biblioteca
@@ -94,13 +92,13 @@ com a instrucao.
 Teste:
 
 ```sh
-hermes-books search "percy jackson"
-hermes-books status
-hermes-books library --limit 5
+geoffrey-books search "percy jackson"
+geoffrey-books status
+geoffrey-books library --limit 5
 ```
 
-Para a sugestao semanal, criar um job no dashboard do Hermes (Cron), domingo 19:30,
-entrega no Telegram, com o texto que esta na skill (`scripts/hermes/skills/livros/SKILL.md`).
+Para a sugestao semanal, criar uma automacao do OpenCode domingo 19:30, com o
+texto que esta na skill (`.opencode/skills/livros/SKILL.md`).
 
 ## Backup
 

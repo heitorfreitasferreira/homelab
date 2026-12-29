@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Cliente de e-mail unico do Hermes.
+"""Cliente de e-mail unico do Geoffrey.
 
 Interface igual para Gmail (IMAP com senha de app), IMAP generico e Microsoft
-Graph. As senhas e tokens ficam em ~/.hermes, modo 600. Nada de segredo na
+Graph. As senhas e tokens ficam em ~/.geoffrey, modo 600. Nada de segredo na
 saida.
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ import sys
 from html import unescape
 from pathlib import Path
 
-HOME = Path.home() / ".hermes"
+HOME = Path.home() / ".geoffrey"
 CONFIG = HOME / "mail_accounts.json"
 
 
@@ -271,7 +271,7 @@ def cmd_read(args) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="E-mail unico do Hermes.")
+    parser = argparse.ArgumentParser(description="E-mail unico do Geoffrey.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("accounts").set_defaults(func=cmd_accounts)

@@ -21,7 +21,7 @@ nixos/
 | Entradas publicas | Caddy com Let's Encrypt: nuvem, audio, pedidos, securo e casa `.htrlab.duckdns.org` |
 | Entradas da tailnet | Tailscale Services do proprio no: grafana, home, pihole, waha, prowlarr, transmission, metricas, securo-mcp |
 | Metricas | VictoriaMetrics, vmalert, Alertmanager (Telegram), blackbox e Grafana nativos |
-| Agentes | Hermes (gateway e dashboard) e Anytype em systemd, binarios no home via nix-ld |
+| Agentes | OpenCode (Geoffrey) e Anytype em systemd, binarios no home via nix-ld |
 | Backup | restic diario no R2 (`htr-backups/restic/racknerd`), com dumps e snapshots SQLite antes |
 
 Dados dos apps em `/srv/<app>`. Portas em 127.0.0.1: nextcloud 8081, securo 8000 (api),
@@ -105,7 +105,7 @@ restauracao e o transmission precisou de restart para ler a config restaurada.
 - Rotacionar o que vazou no chat da migracao: token R2 de backups, chave do WAHA, senhas do
   Grafana, Pi-hole e admin do Nextcloud, URL do Healthchecks.
 - Home Assistant bane os acessos por casa.tail76c1c6.ts.net (403, ja antes da virada): revisar ip_bans no casa.
-- STT (whisper) do Hermes: sem substituto depois dos pods do k3s. O browser ja
+- STT (whisper): sem substituto depois dos pods do k3s. O browser ja
   usa o Chrome do notebook por CDP (`100.90.131.64:9222`).
 - Healthchecks: check novo alertmanager-watchdog criado, falta trocar a URL (nixos/scripts/rotacionar healthchecks).
 - Hosts `casa` (por ultimo, roda o Home Assistant) e `pc-wsl` (NixOS-WSL, worker sob demanda).

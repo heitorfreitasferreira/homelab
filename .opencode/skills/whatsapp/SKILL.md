@@ -12,8 +12,8 @@ O WAHA roda na racknerd. O Caddy serve um proxy de leitura em
 ## Uso
 
 ```bash
-ssh racknerd 'python3 ~/.hermes/scripts/waha.py chats'
-ssh racknerd 'python3 ~/.hermes/scripts/waha.py messages <chat>'
+ssh racknerd 'python3 ~/.geoffrey/scripts/waha.py chats'
+ssh racknerd 'python3 ~/.geoffrey/scripts/waha.py messages <chat>'
 ```
 
 ## Regras

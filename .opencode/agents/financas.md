@@ -25,7 +25,7 @@ permissions:
     resource: "~/agromercantil/**"
     effect: deny
   - action: read
-    resource: "~/.hermes/**"
+    resource: "~/.geoffrey/**"
     effect: deny
   - action: shell
     resource: "*"
@@ -56,7 +56,7 @@ FGTS, holerite, 13o e ponto.
 
 ## Onde ficam os dados
 
-Tudo na racknerd, por `ssh racknerd`. Os scripts `~/.hermes/scripts/securo-*.py`
+Tudo na racknerd, por `ssh racknerd`. Os scripts `~/.geoffrey/scripts/securo-*.py`
 e os do ponto rodam la. O MCP `securo` cobre o que os scripts nao leem.
 
 ## Regras
@@ -64,7 +64,7 @@ e os do ponto rodam la. O MCP `securo` cobre o que os scripts nao leem.
 - Para ler, use os scripts. O que grava (regra, orcamento) so com o OK do Heitor,
   mostrando a previa.
 - Nao edite scripts. Se um script precisar mudar, peca ao Ops pelo Geoffrey.
-- Valores e dados financeiros ficam no Securo e em `~/.hermes`, nunca no Anytype.
+- Valores e dados financeiros ficam no Securo e em `~/.geoffrey`, nunca no Anytype.
 - O que nao reconhecer vai para "Outros". Ele nao quer revisar item por item.
 - Nunca leia, imprima ou copie segredo.
 

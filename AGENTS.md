@@ -24,13 +24,13 @@ Este repositorio declara o homelab pessoal. A fonte de verdade das escolhas e
   monitoring, agents, backup).
 - `nixos/secrets/<host>.sops.yaml`: secrets do host, cifrados com a chave age.
 - `ansible/`: so o `casa` (Debian + Podman).
-- `docs/`: operacao, Hermes, Geoffrey, vagas e runbooks.
+- `docs/`: operacao, Geoffrey, vagas e runbooks.
 - `DECISIONS.md`: decisoes numeradas com o porque e o que foi descartado.
 
 ## Regras
 
 - Nunca leia, imprima ou copie segredos. Tokens ficam em
-  `~/.config/opencode-secrets` e no `.env` do Hermes, fora do git. Arquivos
+  `~/.config/opencode-secrets` e no `.env` do Geoffrey, fora do git. Arquivos
   `*.sops.yaml` sao cifrados e nao devem ser descriptografados.
 - Mudanca no racknerd: editar `nixos/`, `git add`, `git commit` e `git push`.
   O comin puxa o `main` em ate 1 min e aplica. Nao edite `/etc/nixos` nem
@@ -44,7 +44,7 @@ Este repositorio declara o homelab pessoal. A fonte de verdade das escolhas e
   `securo.htrlab.duckdns.org`, Nextcloud em `nuvem.htrlab.duckdns.org`,
   audiobooks em `audio.htrlab.duckdns.org` e pedidos em
   `pedidos.htrlab.duckdns.org`, todos no Caddy da VPS. O resto e pela tailnet.
-- Escrita de arquivos permitida em `/home/htr/homelab` e `/home/htr/.hermes`.
+- Escrita de arquivos permitida em `/home/htr/homelab` e `/home/htr/.geoffrey`.
   Fora disso, peca.
 - Responda em pt-BR, curto, direto. Sem travessao, sem ponto e virgula em prosa,
   sem preambulo e sem resumo de fechamento.
@@ -67,7 +67,7 @@ Este repositorio declara o homelab pessoal. A fonte de verdade das escolhas e
   `render_template`, `history__get_history`, `system_log__*`, `config__*` e as
   ferramentas do Spook. Agir na casa e permitido, mas avise antes de acao que
   muda estado fisico por tempo prolongado (limpeza, irrigacao, alarme).
-  Fallback em `~/.hermes/scripts/ha.py` (REST com `~/.hermes/ha.env`) quando o
+  Fallback em `~/.geoffrey/scripts/ha.py` (REST com `~/.geoffrey/ha.env`) quando o
   MCP estiver fora. A loja da comunidade e o Marketplace nativo do HA 2026.11,
   nao existe mais instalacao separada do HACS.
 - Conhecimento: MCP `anytype`. Use o space que o Heitor indicar para notas,
@@ -79,8 +79,7 @@ O assistente se chama Geoffrey e roda no OpenCode da racknerd (`opencode.service
 decisao 39). O Heitor conversa so com ele, na sessao BUTLER, pelo app ou pelo
 navegador, e ele despacha o resto aos subagentes em `.opencode/agents/`. O acesso
 de fora e o tunel nativo do OpenCode, com senha. O Hilbert le o WhatsApp so por um
-proxy de leitura: nunca envia mensagem. O Hermes e o Telegram sairam. Os scripts e
-dados antigos seguem em `~/.hermes`, e as rotinas usam.
+proxy de leitura: nunca envia mensagem. O Hermes e o Telegram sairam. Os dados e scripts privados vivem em `~/.geoffrey`, fora do repo, e as rotinas usam.
 As rotinas sao automacoes do OpenCode presas a essa sessao. As de script passam por
 `scripts/opencode/rotina`, que so escreve na conversa quando ha saida. O schema, as
 colecoes e as areas do Anytype estao em `docs/geoffrey.md`. Use o MCP `anytype`,
@@ -106,10 +105,10 @@ nunca escreva segredo no Anytype e nao use os spaces `7bef7m` nem `723ija`.
   em `htr-backups`.
 - Vagas: `vagas-buscar` e skill `vagas`, runbook em `docs/vagas.md`. Preparar e
   abrir o formulario e o padrao. Nunca envie candidatura sem confirmacao.
-- Email: use `hermes-mail` (`accounts`, `list`, `search`, `read`, `send`).
+- Email: use `geoffrey-mail` (`accounts`, `list`, `search`, `read`, `send`).
   Gmail por IMAP com senha de app, Hotmail por Graph somente leitura. Envio so
   com confirmacao explicita e `--yes`. Runbook na skill `multi-mail`.
-- CV: `hermes-cv <md> --out <pdf>` renderiza o PDF na VPS com WeasyPrint.
+- CV: `geoffrey-cv <md> --out <pdf>` renderiza o PDF na VPS com WeasyPrint.
 
 ## Operacao
 

@@ -73,7 +73,7 @@ entender o contexto sem reler todas as conversas.
 - Atualizar o item 30 do `DECISIONS.md`, que ainda diz browser e computer-use
   desligados por RAM. O browser agora roda no WSL e o computer-use continua
   desligado.
-- Backup de `~/.hermes` e `~/.config/anytype` para o R2.
-- Token proprio do Home Assistant para o Hermes.
+- Backup de `~/.geoffrey` e `~/.config/anytype` para o R2.
+- Token proprio do Home Assistant para o Geoffrey.
 - Publicar ou refazer o consentimento do Google a cada 7 dias.
 - Revisar o primeiro rascunho de LinkedIn antes de publicar.

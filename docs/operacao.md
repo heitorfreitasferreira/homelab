@@ -1,6 +1,6 @@
 # Operacao do homelab
 
-Rotina pelo Hermes na racknerd. Mudanca pesada de infraestrutura pelo OpenCode no
+Rotina pelo Geoffrey na racknerd. Mudanca pesada de infraestrutura pelo OpenCode no
 notebook. O racknerd e NixOS com GitOps: o repo e a fonte de verdade, o comin
 aplica.
 
@@ -18,7 +18,7 @@ excecao, reconcilie no repo e deixe o comin voltar ao estado declarado.
 ## Nos
 
 - `racknerd`: VPS NixOS 26.05, sempre ligada. Roda os apps em containers podman,
-  o Postgres nativo, o Caddy, a Tailscale, o monitoring, o Hermes e o
+  o Postgres nativo, o Caddy, a Tailscale, o monitoring, o OpenCode e o
   Anytype. Nada e exposto fora da tailnet, exceto as cinco entradas do Caddy.
 - `casa`: notebook em casa, Debian 13, Podman Quadlet, Home Assistant e Matter
   Hub. Provisionado por `ansible/casa.yml`.
@@ -51,8 +51,7 @@ securo-worker, securo-frontend, securo-mcp, waha, pihole, audiobookshelf,
 readmeabook, prowlarr, transmission, glance). Banco: `postgresql.service`.
 Entradas: `caddy.service`. Metricas: `victoriametrics.service`,
 `vmalert-homelab.service`, `alertmanager.service`, `grafana.service`.
-Agentes: `hermes-gateway.service`, `hermes-dashboard.service` e
-`anytype.service` (de usuario).
+Agentes: `opencode.service` e `anytype.service` (de usuario).
 
 ## Backup
 
@@ -65,7 +64,7 @@ Tudo cai em `htr-backups` no R2.
   `/var/backup/postgresql`.
 - Restic as 03:30 (`restic-backups-r2.timer`): `/srv`, `/home/htr`, o estado da
   Tailscale e `/var/backup`. Antes da copia ele dumpa o readmeabook e fotografa
-  os SQLite que ficam abertos (Hermes, audiobookshelf, prowlarr, Pi-hole).
+  os SQLite que ficam abertos (audiobookshelf, prowlarr, Pi-hole).
 - Restaurar: o `restaurar-racknerd` e o script da virada, da epoca do k3s. Para
   os backups atuais, siga "Restaurar do R2" abaixo.
 
@@ -105,7 +104,7 @@ podman run --rm -i -v /srv/audiobooks/readmeabook/pgdata:/var/lib/postgresql/dat
   su postgres -c "$B/pg_ctl -D /var/lib/postgresql/data -w stop" >/dev/null' < /var/backup/readmeabook/readmeabook.dump
 ```
 
-Por fim, suba os containers e os timers, reinstale Hermes e Anytype
+Por fim, suba os containers e os timers, reinstale o OpenCode e o Anytype
 como no `nixos/README.md`, e confira cada app.
 
 ```bash
@@ -150,7 +149,7 @@ systemctl start restic-backups-r2.timer wal-g-backup.timer 'postgresqlBackup-*.t
   painel, e a primeira imagem demora alguns segundos.
 - `microsocks` (pacote `proxy` do playbook) escuta em `100.112.62.47:1080`, so
   na tailnet, e so o racknerd alcanca pelo nftables. E o proxy do navegador dos
-  bots do Hermes.
+  agentes.
 
 ## Jellyfin e a TV da sala
 

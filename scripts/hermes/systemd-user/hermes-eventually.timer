@@ -1,9 +1,0 @@
-[Unit]
-Description=Gera o eventually toda sexta antes do digest
-
-[Timer]
-OnCalendar=Fri 09:00
-Persistent=true
-
-[Install]
-WantedBy=timers.target

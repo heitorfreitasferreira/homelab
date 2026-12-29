@@ -31,7 +31,7 @@ permissions:
     resource: "~/agromercantil/**"
     effect: deny
   - action: read
-    resource: "~/.hermes/**"
+    resource: "~/.geoffrey/**"
     effect: deny
   - action: read
     resource: "~/.config/**"

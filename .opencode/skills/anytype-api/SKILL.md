@@ -57,8 +57,8 @@ o MCP fala com ela. CLI `~/.local/bin/anytype` e so lista: `space list|join`,
 
 ## Fallback HTTP
 
-`~/.hermes/scripts/anytype_call.py` posta em `127.0.0.1:31012/mcp/full` com o
-token de `~/.config/hermes-secrets/anytype.token`, faz handshake e roda lote:
+`~/.geoffrey/scripts/anytype_call.py` posta em `127.0.0.1:31012/mcp/full` com o
+token de `~/.config/opencode-secrets/anytype.token`, faz handshake e roda lote:
 `anytype_call.py '{"calls":[{"name":"search_space","arguments":{...}}]}'`.
 Nomes em snake case: `search_space`, `get_collection_objects`, `get_object`,
 `get_op_schema`, `patch_object`. Em cron, escreva payload e parser em arquivo e

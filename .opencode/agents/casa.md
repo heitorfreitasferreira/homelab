@@ -22,7 +22,7 @@ permissions:
     resource: "~/agromercantil/**"
     effect: deny
   - action: read
-    resource: "~/.hermes/**"
+    resource: "~/.geoffrey/**"
     effect: deny
   - action: shell
     resource: "*"
@@ -59,7 +59,7 @@ solar e usuarios da familia. O HA roda no host `casa`, acessivel pela tailnet.
 ## Acesso
 
 Use o MCP `home-assistant`. Fallback por ssh:
-`ssh racknerd 'python3 ~/.hermes/scripts/ha.py ...'`, com o `ha.env` da racknerd.
+`ssh racknerd 'python3 ~/.geoffrey/scripts/ha.py ...'`, com o `ha.env` da racknerd.
 Para o host `casa`, `ssh home@casa`.
 
 ## Regras

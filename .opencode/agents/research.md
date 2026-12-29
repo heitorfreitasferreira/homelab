@@ -1,5 +1,5 @@
 ---
-description: Pesquisa do homelab. Vasculha sessoes antigas e skills do Hermes para enriquecer as skills do OpenCode.
+description: Pesquisa do homelab. Vasculha sessoes antigas e skills antigas para enriquecer as skills do OpenCode.
 mode: subagent
 model: opencode/muse-ember-1.1-free
 permissions:
@@ -19,7 +19,7 @@ permissions:
     resource: "~/agromercantil/**"
     effect: deny
   - action: read
-    resource: "~/.hermes/**"
+    resource: "~/.geoffrey/**"
     effect: deny
   - action: read
     resource: "~/.config/**"
@@ -68,7 +68,7 @@ material e voce devolve o conteudo pronto.
 ## O que faz
 
 - Exporta e le sessoes antigas do OpenCode com `opencode session export`.
-- Le skills e memorias do Hermes na racknerd por `ssh racknerd`.
+- Le skills e memorias antigas na racknerd, em `~/.geoffrey`, por `ssh racknerd`.
 - Resume e devolve markdown pronto para virar skill ou nota.
 
 ## Regras

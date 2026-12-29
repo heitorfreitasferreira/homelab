@@ -12,7 +12,7 @@ O MCP `securo` nao esta no notebook. Use os scripts da racknerd por ssh.
 
 - OAuth2 password flow, `tokenUrl=/api/auth/login`, header `Authorization:
   Bearer <token>`.
-- Token de script: `~/.hermes/scripts/securo-mint-token.py`: login com form
+- Token de script: `~/.geoffrey/scripts/securo-mint-token.py`: login com form
   `username`/`password`, depois `POST /api/access-tokens` com
   `{name, scopes[], expires_in_days}`.
 - A UI nao tem tela de token: o item "Chaves de acesso" e passkey (WebAuthn).
@@ -23,7 +23,7 @@ O MCP `securo` nao esta no notebook. Use os scripts da racknerd por ssh.
   `--apply-rules` encadeia a criacao de regras.
 - 2FA quebra o login da API (`LOGIN_BAD_CREDENTIALS`). Emita o token antes de
   ligar o 2FA.
-- `~/.hermes/securo.env` com `SECURO_URL`, `SECURO_TOKEN` e `SECURO_WORKSPACE`.
+- `~/.geoffrey/securo.env` com `SECURO_URL`, `SECURO_TOKEN` e `SECURO_WORKSPACE`.
   Header `X-Workspace-Id` escopa a chamada, id de `GET /api/workspaces/current`.
 - `GET /api/openapi.json` e publico e autoritativo (270 paths). Consulte antes
   de supor rota.
@@ -46,7 +46,7 @@ e tudo de `/api/rules` incluindo `/api/rules/preview`. Avise antes de comecar.
   corrige Transporte, sem `--apply` e dry-run.
 - `securo-sync-financiamento.py`: reajusta o HLTS e estima a prestacao (0,8% do
   saldo + 19,02 + 25,00). Os resumos do financiamento e da obra ficam em
-  `~/.hermes/moradia-*.md` na racknerd.
+  `~/.geoffrey/moradia-*.md` na racknerd.
 - `securo-sweep.py`: varredura de classificacao por valor exato, cala quando
   nada muda. Bom para cron `no_agent`.
 
@@ -102,7 +102,7 @@ e tudo de `/api/rules` incluindo `/api/rules/preview`. Avise antes de comecar.
 
 ## Regras
 
-- Valores e dados financeiros ficam no Securo e em `~/.hermes`, nunca no
+- Valores e dados financeiros ficam no Securo e em `~/.geoffrey`, nunca no
   Anytype e nunca no repo.
 - Nao edite scripts. Peca ao Ops pelo Geoffrey.
 - O que nao reconhecer vai para "Outros".

@@ -1,4 +1,4 @@
-# Google Workspace no Hermes
+# Google Workspace
 
 Skill `productivity/google-workspace`. O Geoffrey usa para Gmail, Calendar,
 Drive, Contatos, Sheets e Docs.
@@ -13,8 +13,8 @@ Drive, Contatos, Sheets e Docs.
   app (os escopos de Gmail passam por verificacao) ou refaca o consentimento a
   cada semana.
 - Arquivos na VPS, fora do git, modo 600:
-  - `~/.hermes/google_client_secret.json`
-  - `~/.hermes/google_token.json`
+  - `~/.geoffrey/google_client_secret.json`
+  - `~/.geoffrey/google_token.json`
 
 ## Escopos
 
@@ -27,21 +27,17 @@ Drive, Contatos, Sheets e Docs.
 
 ## Verificacao
 
-```bash
-cd ~/.hermes/hermes-agent
-PY=/home/htr/.hermes/installs/8dea38e9ffc5d6d3/environments/1a0a8a5b914b445a8d11162c0b07dea0/venv/bin/python
-SETUP=/home/htr/.hermes/skills/productivity/google-workspace/scripts/setup.py
-env HOME=/home/htr HERMES_HOME=/home/htr/.hermes $PY $SETUP --check
-env HOME=/home/htr HERMES_HOME=/home/htr/.hermes $PY $SETUP --check-live
-```
+A verificacao antiga rodava o `setup.py` da skill dentro da instalacao do
+Hermes, que foi removida. Os tokens ficam em `~/.geoffrey` e a checagem volta
+quando a skill ganhar um substituto no OpenCode. O resultado de 19/11/2026
+(`AUTHENTICATED` e `LIVE_CHECK_OK`) e registro da epoca.
 
 Em 19/11/2026: `AUTHENTICATED` e `LIVE_CHECK_OK`.
 
 ## Operacao
 
-- O `setup.py --auth-url` precisa do Python do Hermes e de `HERMES_HOME`.
-  Rodar com o `python3` do sistema falha com "Run this script in the Hermes
-  environment".
+- O `setup.py --auth-url` rodava no ambiente do Hermes e nao existe mais
+  junto com ele. Refazer o consentimento pede um substituto da skill.
 - O `--auth-url` imprime a URL. O redirect e `http://localhost:1`, entao o
   navegador mostra erro. Copie a URL inteira e use `--auth-code`.
 - O `setup.py` nao aceita `--services` nem `--format` nesta versao. Ele pede

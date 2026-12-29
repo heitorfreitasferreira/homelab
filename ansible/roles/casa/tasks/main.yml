@@ -132,7 +132,7 @@
     mode: "0644"
     content: |
       [Unit]
-      Description=Proxy SOCKS do navegador dos bots do Hermes
+      Description=Proxy SOCKS do navegador dos agentes do Geoffrey
       After=network-online.target tailscaled.service
       Wants=network-online.target
 

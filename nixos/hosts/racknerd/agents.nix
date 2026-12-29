@@ -1,5 +1,5 @@
-# Agentes do usuario htr: OpenCode e Anytype. O Hermes saiu na decisao 39, os dados e
-# scripts dele seguem em ~/.hermes porque as rotinas do OpenCode usam.
+# Agentes do usuario htr: OpenCode e Anytype. Os dados e scripts privados do
+# Geoffrey vivem em ~/.geoffrey, fora do repo.
 # Os binarios vivem no home (instaladores proprios de cada um) e rodam pelo nix-ld.
 # As unidades replicam as do Debian, com o PATH do NixOS no lugar de /usr/bin.
 {
@@ -11,22 +11,26 @@
 let
   home = "/home/htr";
   sysPath = "/run/wrappers/bin:/run/current-system/sw/bin";
-  # Scripts do Hermes que estao no repo, com o Python do Nix no shebang.
+  # Python do sistema com o que as rotinas e os scripts de ~/.geoffrey precisam:
+  # certifi para HTTPS e websockets para o vagas-buscar falar com o CDP.
+  geoffreyPy = pkgs.python3.withPackages (ps: with ps; [ certifi websockets ]);
+  # Scripts do Geoffrey que estao no repo, com o Python do Nix no shebang.
   script =
     name: src:
     pkgs.writers.writePython3Bin name { doCheck = false; } (builtins.readFile src);
-  cv = pkgs.writers.writePython3Bin "hermes-cv" {
+  cv = pkgs.writers.writePython3Bin "geoffrey-cv" {
     doCheck = false;
     libraries = with pkgs.python3Packages; [
       markdown
       weasyprint
     ];
-  } (builtins.readFile ../../../scripts/hermes/hermes-cv);
+  } (builtins.readFile ../../../scripts/geoffrey/geoffrey-cv);
 in
 {
   environment.systemPackages = [
-    (script "hermes-books" ../../../scripts/hermes/hermes-books)
-    (script "hermes-mail" ../../../scripts/hermes/hermes-mail)
+    geoffreyPy
+    (script "geoffrey-books" ../../../scripts/geoffrey/geoffrey-books)
+    (script "geoffrey-mail" ../../../scripts/geoffrey/geoffrey-mail)
     (pkgs.writers.writePython3Bin "vagas-buscar" {
       doCheck = false;
       libraries = [ pkgs.python3Packages.websockets ];
@@ -34,7 +38,7 @@ in
     cv
     pkgs.poppler-utils
   ]
-  # Bot Screen do Hermes: tela virtual com Chromium visivel, um perfil por agente.
+  # Bot Screen do agente: tela virtual com Chromium visivel, um perfil por agente.
   # Nada sobe no boot: a tela so abre quando um agente usa o navegador.
   ++ (with pkgs; [
     tigervnc
@@ -93,7 +97,7 @@ in
           "${home}/.opencode/bin"
           (lib.makeBinPath [
             pkgs.nodejs
-            pkgs.python3
+            geoffreyPy
           ])
           "${home}/.local/bin"
           sysPath

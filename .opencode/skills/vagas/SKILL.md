@@ -3,14 +3,14 @@ name: vagas
 description: Buscar vagas, triar, adaptar o CV e preparar candidatura. Use quando o assunto for emprego, vaga, curriculo, LinkedIn ou recrutador.
 ---
 
-# Vagas (piloto no OpenCode)
+# Vagas
 
-Este e o piloto da Carreira fora do Hermes. Muda em relacao ao original:
+Fluxo da Carreira no Geoffrey. Mudancas em relacao ao desenho antigo:
 
-- **Curriculo, tracker e descricoes ficam na racknerd**, em `/home/htr/.hermes/vagas`.
+- **Curriculo, tracker e descricoes ficam na racknerd**, em `/home/htr/.geoffrey/vagas`.
   Leia por `ssh racknerd cat <arquivo>` e liste por `ssh racknerd ls <pasta>`.
   Nunca copie `api.env` para o notebook.
-- **Ferramentas ficam na racknerd**: `vagas-buscar`, `hermes-cv` e `hermes-mail`.
+- **Ferramentas ficam na racknerd**: `vagas-buscar`, `geoffrey-cv` e `geoffrey-mail`.
   Chame sempre por ssh, por exemplo `ssh racknerd vagas-buscar "devops" --location Brazil --limit 10`.
   Elas leem as chaves la, entao nao existe chave no notebook.
 - **Navegador**: o Chrome do proprio Heitor, pelo MCP `browse`. Nada de Bot Screen
@@ -35,16 +35,16 @@ esta perseguindo.
 
 ## Entradas na racknerd
 
-- `racknerd:/home/htr/.hermes/vagas/curriculo-base.md` e `.en.md`: curriculo base PT e EN.
-- `racknerd:/home/htr/.hermes/vagas/regras-curriculo.md`: regras de derivacao, confidencialidade
+- `racknerd:/home/htr/.geoffrey/vagas/curriculo-base.md` e `.en.md`: curriculo base PT e EN.
+- `racknerd:/home/htr/.geoffrey/vagas/regras-curriculo.md`: regras de derivacao, confidencialidade
   e redacao.
-- `racknerd:/home/htr/.hermes/vagas/ESTADO.md`: versoes por vaga e status.
-- `racknerd:/home/htr/.hermes/vagas/triagem.md`: perfil alvo, tiers e gaps atuais.
-- `racknerd:/home/htr/.hermes/vagas/lista.md`: vagas que ja existem no workspace.
-- `racknerd:/home/htr/.hermes/vagas/descricoes/<slug>.md`: descricoes das vagas.
-- `racknerd:/home/htr/.hermes/vagas/buscas/latest.md`: ultima busca automatica do notebook.
-- `racknerd:/home/htr/.hermes/vagas/aplicacoes.md`: tracker de candidaturas.
-- `~/.hermes/linkedin/latest.md`: digest com commits, eventually e posts.
+- `racknerd:/home/htr/.geoffrey/vagas/ESTADO.md`: versoes por vaga e status.
+- `racknerd:/home/htr/.geoffrey/vagas/triagem.md`: perfil alvo, tiers e gaps atuais.
+- `racknerd:/home/htr/.geoffrey/vagas/lista.md`: vagas que ja existem no workspace.
+- `racknerd:/home/htr/.geoffrey/vagas/descricoes/<slug>.md`: descricoes das vagas.
+- `racknerd:/home/htr/.geoffrey/vagas/buscas/latest.md`: ultima busca automatica do notebook.
+- `racknerd:/home/htr/.geoffrey/vagas/aplicacoes.md`: tracker de candidaturas.
+- `~/.geoffrey/linkedin/latest.md`: digest com commits, eventually e posts.
 
 O pacote e atualizado pelo notebook todo dia as 18:20. Leia a linha `Gerado em`
 do `latest.md`. Se tiver mais de dois dias, o notebook esta desligado: use o
@@ -75,7 +75,7 @@ Para varias fontes e saida em arquivo:
 
 ```bash
 vagas-buscar "platform engineer" --location Brazil --limit 10 \
-  --out racknerd:/home/htr/.hermes/vagas/buscas/YYYY-MM-DD.md
+  --out racknerd:/home/htr/.geoffrey/vagas/buscas/YYYY-MM-DD.md
 ```
 
 Nao aplique nada sozinho. A busca so coleta.
@@ -173,7 +173,7 @@ e o tempo vai embora em titulo que nao e da area.
 
 **Dedupe tambem contra o historico, e conte o que caiu.** Antes de pontuar, monte
 o conjunto de links ja vistos com
-`grep -ho 'link: .*' racknerd:/home/htr/.hermes/vagas/buscas/*.md` mais os links de
+`grep -ho 'link: .*' racknerd:/home/htr/.geoffrey/vagas/buscas/*.md` mais os links de
 `aplicacoes.md` e `lista.md`, e descarte o que aparecer la — vaga de busca
 anterior ja foi avaliada, e reapresentar queima a confianca. O pedido de busca
 sob demanda quer esse numero: `N brutos, M unicos, K ja vistos antes`. Salve o
@@ -279,7 +279,7 @@ volume.
 
 ## Fontes com chave
 
-Adzuna, Jooble e SerpApi Google Jobs leem `racknerd:/home/htr/.hermes/vagas/api.env`, modo 600:
+Adzuna, Jooble e SerpApi Google Jobs leem `racknerd:/home/htr/.geoffrey/vagas/api.env`, modo 600:
 
 ```bash
 ADZUNA_APP_ID=...
@@ -313,11 +313,11 @@ Outra opcao sem chave sao os alertas de vaga do LinkedIn. Crie o alerta na conta
 Memoria Carreira), depois leia:
 
 ```bash
-hermes-mail search --account profheitor "from:linkedin.com" --max 10
-hermes-mail read --account profheitor <id>
+geoffrey-mail search --account profheitor "from:linkedin.com" --max 10
+geoffrey-mail read --account profheitor <id>
 ```
 
-Rode `hermes-mail accounts` antes de dizer que uma conta nao esta disponivel:
+Rode `geoffrey-mail accounts` antes de dizer que uma conta nao esta disponivel:
 ele mantem mais de uma conectada (`profheitor`, `jogoshloko` por Gmail e
 `hotmail` por Graph, esta somente leitura), e os alertas do LinkedIn chegam
 tanto no Gmail quanto no Hotmail. Dizer "essa conta nao esta conectada" sem
@@ -428,7 +428,7 @@ preparar o CV.
 
 Antes de abrir qualquer formulario, conferir em dois lugares:
 
-1. `racknerd:/home/htr/.hermes/vagas/aplicacoes.md`, que e o tracker local, com status `aplicada`, `preparada`, `em andamento` e `nao iniciada`
+1. `racknerd:/home/htr/.geoffrey/vagas/aplicacoes.md`, que e o tracker local, com status `aplicada`, `preparada`, `em andamento` e `nao iniciada`
 2. Com o PC ligado, abra a pagina da vaga (`/jobs/view/<id>/`) e leia o botao de candidatura. `Candidatura simplificada` ainda clicavel significa NAO aplicada por ali; `Candidatura enviada` significa aplicada. A lista `my-items/job-applications` saiu do ar e `jobs/tracking` redireciona para a busca, entao nao perca tempo com essas duas URLs. O parametro `applicantTrackingSystemName` da propria URL diz qual ATS recebe o envio (Lever, Greenhouse).
 
 Se a empresa e o cargo ja aparecem como aplicados, nao reaplicar. Dizer ao Heitor que ja aplicou e a data, e perguntar se ele quer seguir com outra vaga. Candidatura repetida queima a imagem dele com o recrutador e o LinkedIn deduplica mal.
@@ -459,7 +459,7 @@ do que pode ser dito.
 Se `aplicacoes.md` estiver vazio, popule com as vagas de `ESTADO.md` e
 `descricoes/` antes de responder.
 
-1. Crie `racknerd:/home/htr/.hermes/vagas/aplicacoes/<slug>/`.
+1. Crie `racknerd:/home/htr/.geoffrey/vagas/aplicacoes/<slug>/`.
 2. Salve `vaga.md` com empresa, cargo, link, idioma, requisitos e foco.
 3. Gere `cv-derivado.md` a partir do base no idioma certo, seguindo
    `regras-curriculo.md`. Sem nome de empresa no curriculo, sem eco do anuncio,
@@ -471,8 +471,8 @@ Se `aplicacoes.md` estiver vazio, popule com as vagas de `ESTADO.md` e
 5. Gere `respostas.md` com respostas para idioma, local, faixa salarial,
    disponibilidade e aviso previo. Deixe o que voce nao sabe como pendencia.
 6. Gere `checklist.md` com link, arquivos, perguntas do formulario e o que falta.
-7. Gere o PDF com `hermes-cv <cv-derivado.md> --out <pdf> --lang <en|pt>`.
-8. Atualize `racknerd:/home/htr/.hermes/vagas/aplicacoes.md` com data, empresa, cargo, status,
+7. Gere o PDF com `geoffrey-cv <cv-derivado.md> --out <pdf> --lang <en|pt>`.
+8. Atualize `racknerd:/home/htr/.geoffrey/vagas/aplicacoes.md` com data, empresa, cargo, status,
    link, pasta e proximo passo.
 
 Status: `pesquisada`, `preparada`, `aplicada`, `em andamento`, `entrevista`,
@@ -557,27 +557,27 @@ quando houver.
 
 ## PDF e envio
 
-O PDF sai na VPS, sem Chromium. Rode com `env -u PYTHONPATH`: o `PYTHONPATH` do
-shell aponta para o venv do Hermes, o WeasyPrint pega o `cffi` de lá e morre com
+O PDF sai na VPS, sem Chromium. Rode com `env -u PYTHONPATH`: um `PYTHONPATH`
+velho do shell aponta para um venv antigo, o WeasyPrint pega o `cffi` de lá e morre com
 `Version mismatch: this is the 'cffi' package version 2.1.1` contra o
 `_cffi_backend` do sistema.
 
 ```bash
-env -u PYTHONPATH hermes-cv racknerd:/home/htr/.hermes/vagas/aplicacoes/<slug>/cv-derivado.md   --out "$HOME/.hermes/vagas/aplicacoes/<slug>/Heitor Freitas Ferreira - CV.pdf"   --lang en
+env -u PYTHONPATH geoffrey-cv racknerd:/home/htr/.geoffrey/vagas/aplicacoes/<slug>/cv-derivado.md   --out "$HOME/.geoffrey/vagas/aplicacoes/<slug>/Heitor Freitas Ferreira - CV.pdf"   --lang en
 ```
 
-O gate do próprio `hermes-cv` confere nome no texto extraído e ausência de
+O gate do próprio `geoffrey-cv` confere nome no texto extraído e ausência de
 Markdown cru. Confirme também a contagem de páginas com
 `python3 -c "print(open('/tmp/cv.txt').read().count(chr(12)))"`.
 
 Para enviar por e-mail, use `--to`, `--subject` e `--body-file`:
 
 ```bash
-hermes-mail send --account profheitor \
+geoffrey-mail send --account profheitor \
   --to <endereco> \
   --subject "<cargo> - Heitor Freitas Ferreira" \
-  --body-file racknerd:/home/htr/.hermes/vagas/aplicacoes/<slug>/corpo.txt \
-  --attach "$HOME/.hermes/vagas/aplicacoes/_cv/Heitor_Freitas_Ferreira_CV_pt.pdf" \
+  --body-file racknerd:/home/htr/.geoffrey/vagas/aplicacoes/<slug>/corpo.txt \
+  --attach "$HOME/.geoffrey/vagas/aplicacoes/_cv/Heitor_Freitas_Ferreira_CV_pt.pdf" \
   --yes
 ```
 
@@ -684,8 +684,8 @@ garantir".
   consegue produzir daqui.
 - Releia `descricoes/<slug>.md` antes de anexar: uma derivada escrita antes do
   base ganhar uma tecnologia esconde justamente o requisito da vaga.
-- `hermes-mail search` volta `[]` logo depois de um envio bem-sucedido, porque a
-  indexação do IMAP atrasa. A sintaxe é `hermes-mail search --account <a>
+- `geoffrey-mail search` volta `[]` logo depois de um envio bem-sucedido, porque a
+  indexação do IMAP atrasa. A sintaxe é `geoffrey-mail search --account <a>
   --max <n> "<termo>"`: não existe `--query` nem `--limit`, e o `list` não aceita
   escolher caixa, então não há como listar a pasta Enviados por ali. A prova de envio é a saída do `send` com o endereço e
 o nome do anexo, não a busca. Procurar na caixa e concluir que falhou leva a

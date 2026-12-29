@@ -10,9 +10,6 @@ let
     out=${dumps}/sqlite
     mkdir -p "$out"
     for f in \
-      /home/htr/.hermes/state.db \
-      /home/htr/.hermes/kanban.db \
-      /home/htr/.hermes/shared-state.db \
       /home/htr/.local/share/opencode/opencode.db \
       /srv/audiobooks/abs-config/absdatabase.sqlite \
       /srv/audiobooks/prowlarr/prowlarr.db \
@@ -57,10 +54,6 @@ in
       "/srv/nextcloud/html/dist"
       "/srv/nextcloud/html/lib"
       "/srv/nextcloud/html/data/nextcloud.log"
-      "/home/htr/.hermes/hermes-agent"
-      "/home/htr/.hermes/tools"
-      "/home/htr/.hermes/installs"
-      "/home/htr/.hermes/cache"
       "/home/htr/.cache"
       "/home/htr/.npm"
       "/home/htr/.opencode"

@@ -40,14 +40,14 @@ jornada.
 
 - Canal e o PSI, sistema interno da empresa. O dominio resolve IP privado e da
   timeout de fora da rede. Teste antes de prometer abertura. Cliente em
-  `~/.hermes/scripts/psi.py`.
+  `~/.geoffrey/scripts/psi.py`.
 - Nunca abrir chamado sem confirmacao explicita de data e horario. O caso
   normal e "faltou uma batida" com 3 marcacoes: proponha a quarta pelo padrao do
   dia e diga qual foi a inferencia.
 
 ## Arquivo
 
-- Guarde um arquivo por periodo em `~/.hermes/ponto-AAAA-MM-a-AAAA-MM.md` com
+- Guarde um arquivo por periodo em `~/.geoffrey/ponto-AAAA-MM-a-AAAA-MM.md` com
   numeros, pendencias e metodologia. Nota no Anytype (space `mrtfui`) depois do
   fechamento.
 - Print nao e documento oficial, o espelho do app prevalece. Nao misture banco

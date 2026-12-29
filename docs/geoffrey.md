@@ -1,7 +1,8 @@
 # Geoffrey: organizacao pessoal no Anytype
 
-O Geoffrey e o bot do Telegram (`@personal_geoffrey_bot`). O Anytype e o painel
-que ele mantem. O dia a dia acontece no Telegram.
+O Geoffrey roda no OpenCode da racknerd. O Anytype e o painel que ele
+mantem. O dia a dia acontece na conversa com o Geoffrey, pelo app ou pelo
+navegador.
 
 ## Space
 
@@ -9,7 +10,7 @@ que ele mantem. O dia a dia acontece no Telegram.
 - ID: `mrtfui`
 - Conta: `hermes-bot`
 - A API key `hermes-homelab` tem acesso a todos os spaces e fica em
-  `~/.config/hermes-secrets/anytype.token`.
+  `~/.config/opencode-secrets/anytype.token`.
 - Os spaces `7bef7m` (Homelab do bot) e `723ija` (vazio) nao sao usados.
 
 ## Tipos e propriedades
@@ -66,24 +67,21 @@ Todas com `status: "Ativa"`. A colecao `Areas` contem as 7.
 
 ## Rotinas
 
-Criadas em `~/.hermes/cron/jobs.json`, com entrega no Telegram e timezone
+Sao automacoes do OpenCode presas a sessao do Geoffrey, timezone
 `America/Sao_Paulo`:
 
-| Job | ID | Horario |
-|---|---|---|
-| Geoffrey manha | `b6e81ea251dc` | 07:30 todo dia |
-| Geoffrey fechamento | `2dc7abf72c0e` | 23:00 todo dia |
-| Geoffrey revisao semanal | `670528b332a8` | domingo 19:00 |
-
-O dashboard (`https://racknerd.tail76c1c6.ts.net:8443/cron`) mostra e edita os
-jobs. O CLI e `hermes cron list`, `hermes cron runs` e `hermes cron run <id>`.
+| Rotina | Horario |
+|---|---|
+| Geoffrey manha | 07:30 todo dia |
+| Geoffrey fechamento | 23:00 todo dia |
+| Geoffrey revisao semanal | domingo 19:00 |
 
 ## Regras
 
 - Nunca escrever segredo, token, senha ou chave no Anytype.
 - Nunca criar pagina solta no topo. A unica e `Geoffrey`.
 - Area so e removida quando esta vazia, e o objeto vai para a lixeira.
-- O Telegram e a interface principal. O Anytype e o painel.
+- A conversa com o Geoffrey no OpenCode e a interface principal. O Anytype e o painel.
 - O agente usa o MCP `anytype` com `API-create-object`, `API-patch-object`,
   `API-create-collection`, `API-delete-object` e as listas.
 - O teste de ponta a ponta criou uma tarefa, colocou no Inbox e o cron das 07:30
@@ -94,8 +92,6 @@ jobs. O CLI e `hermes cron list`, `hermes cron runs` e `hermes cron run <id>`.
 ```bash
 systemctl --user status anytype
 anytype space list
-hermes cron list
-hermes cron runs
-hermes cron run <id>
-sudo journalctl -u hermes-gateway -f
+systemctl status opencode
+journalctl -u opencode -n 100 --no-pager
 ```

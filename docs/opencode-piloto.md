@@ -1,18 +1,18 @@
 # Piloto do OpenCode no notebook
 
-Teste de tirar a Carreira do Hermes e viver no OpenCode do notebook, com o
-Geoffrey como agente principal. Ainda nao substitui nada: o Hermes segue
-rodando os outros bots e a Carreira antiga continua intacta.
+Teste de tirar a Carreira do Hermes e viver no OpenCode, com o Geoffrey
+como agente principal. O piloto virou o padrao: o OpenCode da racknerd
+substituiu o Hermes (decisao 39) e a Carreira antiga foi desligada.
 
 ## O que existe
 
 - `.opencode/agents/geoffrey.md`: agente principal, `mode: primary`. Conversa
-  com o Heitor e repassa para a Carreira. Os outros especialistas ainda estao no
-  Hermes, e ele diz isso em vez de fingir que resolveu.
+  com o Heitor e repassa para a Carreira. Os outros especialistas rodam como
+  subagentes do OpenCode na racknerd.
 - `.opencode/agents/carreira.md`: subagente, `mode: subagent`. Permissoes:
   `vagas` e `linkedin-posts` liberadas, `edit` negado, `shell` so com prefixo
   `ssh racknerd` ou `scp` para a racknerd, `read` negado em `~/.aws`,
-  `~/agromercantil` e `~/.hermes`.
+  `~/agromercantil` e `~/.geoffrey`.
 - `.opencode/skills/vagas/SKILL.md` e `.opencode/skills/linkedin-posts/SKILL.md`:
   as skills do Hermes adaptadas. Dados e ferramentas ficam na racknerd, por ssh.
   O navegador e o Chrome do Heitor, pelo MCP `browse`.
@@ -42,7 +42,7 @@ Host racknerd racknerd.tail76c1c6.ts.net
 - Busca de vagas pelo `vagas-buscar` na racknerd, com triagem em USD e BRL.
 - Geoffrey chamando a Carreira como subagente e trazendo a resposta.
 - Rodada de sugestao de post no LinkedIn, sem publicar.
-- Candidatura na Paymentology (Ashby): CV gerado com `hermes-cv`, formulario
+- Candidatura na Paymentology (Ashby): CV gerado com `geoffrey-cv`, formulario
   aberto no Chrome e 30 de 52 campos preenchidos, com o CV anexado e o Submit
   intocado.
 
@@ -61,11 +61,8 @@ Os dados continuam na racknerd. O notebook so empresta o MCP.
 
 ## Rotinas
 
-- `opencode-carreira-linkedin` (script em `scripts/hermes/`), com
-  `opencode-carreira-linkedin.timer` sexta as 18:40. Roda o agente, guarda a
-  saida em `~/.local/state/opencode-carreira/` e avisa no Telegram pelo
-  `avisar.py` da racknerd. Se nao houver atividade nova, responde `[SILENT]` e
-  nao manda nada.
+- O rascunho semanal de LinkedIn da Carreira era o `opencode-carreira-linkedin`
+  (removido na migracao). A rotina passou para as automacoes do OpenCode.
 - O cron equivalente do Hermes (`[bot:carreira] LinkedIn: rascunho semanal`)
   ficou pausado para nao rodar duas vezes.
 
@@ -73,7 +70,7 @@ Os dados continuam na racknerd. O notebook so empresta o MCP.
 
 - Memoria no Anytype: o OpenCode do notebook so tem o MCP `browse`. Falta
   configurar o `anytype` para o agente gravar e ler a memoria.
-- As rotinas da Carreira continuam no Hermes ate o piloto ser aprovado.
+- As rotinas da Carreira rodam como automacoes do OpenCode.
 - Decidir o destino dos dados: hoje sao lidos na racknerd por ssh.
 - Testar uma candidatura completa, com o Heitor preenchendo o que e decisao dele
   e clicando no Submit.
@@ -84,10 +81,10 @@ Os dados continuam na racknerd. O notebook so empresta o MCP.
   (subagents), em `.opencode/agents/`.
 - Skills em `.opencode/skills/`: `vagas`, `linkedin-posts`, `securo-finance`,
   `ponto-jornada`, `home-assistant-ops`, `homelab-ops`, `anytype-api`,
-  `relacao`, `whatsapp`, `hermes-agent`, `peer-agent-briefs` e `github`.
+  `relacao`, `whatsapp`, `peer-agent-briefs` e `github`.
 - Dados e scripts continuam na racknerd, por `ssh racknerd`. O MCP `anytype` e o
   `browse` ficam no notebook.
-- O Hermes segue no ar. A migracao e incremental e nao desliga o gateway.
+- O Hermes foi desligado depois do piloto (decisao 39).
 - Falta testar cada agente com um pedido real. Os MCPs de ops (Grafana,
   Tailscale, Pi-hole) so existem na VPS, entao esses agentes usam ssh e os
   scripts, nao o MCP.
@@ -100,7 +97,7 @@ Os dados continuam na racknerd. O notebook so empresta o MCP.
   `X-OC-Mtime`) e edita imagem com ImageMagick.
 - As memorias dos bots do Hermes vieram para os agentes: `financas`, `casa`,
   `ops`, `hilbert` e `carreira` ganharam secao `## Memoria` com o conteudo de
-  `~/.hermes/profiles/<p>/memories/MEMORY.md` e `USER.md`. A memoria comum do
+  `~/.geoffrey/profiles/<p>/memories/MEMORY.md` e `USER.md`. A memoria comum do
   usuario foi para o `geoffrey`.
 - Interface: a sessao do Geoffrey no notebook e o canal unico. O app do celular
   continua a mesma sessao pelo tunel do OpenCode. O Geoffrey despacha aos

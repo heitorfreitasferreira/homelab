@@ -5,7 +5,7 @@ description: Busca, baixa e acompanha audiobooks pelo Prowlarr e Transmission, e
 
 # Livros
 
-Automação do stack de audiobooks do homelab. O cliente é o `hermes-books`, que
+Automação do stack de audiobooks do homelab. O cliente é o `geoffrey-books`, que
 fala com o Prowlarr (127.0.0.1:9696), o Transmission (127.0.0.1:9091) e o
 AudioBookshelf (127.0.0.1:13378) no racknerd. Nunca chame `curl` ou a API
 direto: use o cliente.
@@ -13,12 +13,12 @@ direto: use o cliente.
 ## Comandos
 
 ```bash
-hermes-books search "<titulo ou autor>"   # lista até 10 resultados com tamanho e seeders
-hermes-books get <numero>                 # baixa o resultado da última lista
-hermes-books get --query "<titulo>" --best # busca e baixa o de mais seeders
-hermes-books status                       # progresso dos torrents
-hermes-books library                      # títulos e autores da biblioteca
-hermes-books library --json               # o mesmo, para você raciocinar
+geoffrey-books search "<titulo ou autor>"   # lista até 10 resultados com tamanho e seeders
+geoffrey-books get <numero>                 # baixa o resultado da última lista
+geoffrey-books get --query "<titulo>" --best # busca e baixa o de mais seeders
+geoffrey-books status                       # progresso dos torrents
+geoffrey-books library                      # títulos e autores da biblioteca
+geoffrey-books library --json               # o mesmo, para você raciocinar
 ```
 
 ## Baixar
@@ -42,7 +42,7 @@ diga o que foi tentado e sugira outro termo (nome do autor, título em inglês).
 
 Quando o usuário pedir sugestão, ou na rotina semanal:
 
-1. Rode `hermes-books library --json` para ver títulos, autores e séries.
+1. Rode `geoffrey-books library --json` para ver títulos, autores e séries.
 2. Proponha 5 livros que não estejam na lista, priorizando: continuação de
    série que ele já tem, mesmo autor, mesmo gênero e clássicos do gênero.
 3. Uma linha de justificativa por sugestão, ligada ao que ele já tem.
@@ -53,23 +53,23 @@ Quando o usuário pedir sugestão, ou na rotina semanal:
 
 ## Rotina semanal (opcional)
 
-O usuário cria um job no dashboard do Hermes (Cron) com este texto, domingo às
-19:30, entrega no Telegram:
+O usuário cria uma automação do OpenCode com este texto, domingo às 19:30,
+entrega na conversa do Geoffrey:
 
-> Leia a skill livros. Rode `hermes-books library --json`, escolha 5 livros que
+> Leia a skill livros. Rode `geoffrey-books library --json`, escolha 5 livros que
 > não estão na biblioteca, priorizando séries em andamento e o mesmo autor.
-> Confira a disponibilidade com `hermes-books search` e mande a lista curta com
+> Confira a disponibilidade com `geoffrey-books search` e mande a lista curta com
 > uma linha de justificativa cada e o tamanho. Não baixe nada sem resposta.
 
 ## Regras
 
 - Pack de 7 GB com vários livros só se o usuário pedir o pacote.
 - Não imprima chaves, tokens nem caminhos de segredo.
-- Se `hermes-books` falhar por falta de `ABS_TOKEN`, a sugestão continua
+- Se `geoffrey-books` falhar por falta de `ABS_TOKEN`, a sugestão continua
   possível pelo que o usuário contou, mas diga que a lista da biblioteca
-  depende do token em `~/.hermes/books.env`.
+  depende do token em `~/.geoffrey/books.env`.
 - O Prowlarr tem login local (`admin`). A API key e a senha ficam em
-  `~/.hermes/books.env` (`PROWLARR_API_KEY`, `PROWLARR_USER`, `PROWLARR_PASS`).
+  `~/.geoffrey/books.env` (`PROWLARR_API_KEY`, `PROWLARR_USER`, `PROWLARR_PASS`).
   Se a busca falhar com 401, a chave foi trocada: peça a nova em Settings > General.
 - Nunca mostre a senha do Prowlarr; se o usuario pedir, diga que esta no
   `books.env` da racknerd.

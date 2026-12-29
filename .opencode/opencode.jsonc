@@ -5,7 +5,7 @@
     "servers": {
       "anytype": {
         "type": "local",
-        "command": ["sh", "-c", "exec \"$HOME/homelab/scripts/hermes/anytype-mcp.sh\""]
+        "command": ["sh", "-c", "exec \"$HOME/homelab/scripts/geoffrey/anytype-mcp.sh\""]
       }
     }
   }
